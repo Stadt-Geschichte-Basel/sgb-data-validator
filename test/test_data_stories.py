@@ -78,7 +78,7 @@ def test_payloads_pass_the_validator_and_are_public_under_the_approval():
     assert (
         item["dcterms:isPartOf"][0]["@id"] == "https://doi.org/10.5281/zenodo.17192327"
     )
-    assert media["dcterms:identifier"][0]["@value"] == "m-ds-schulden-02_1"
+    assert media["dcterms:identifier"][0]["@value"] == "m-schulden-02_1"
     assert ads.AI_NOTE in media["dcterms:description"][0]["@value"]
 
 
@@ -381,7 +381,7 @@ def test_parent_resumes_cleanup_with_replacement_already_saved(tmp_path, monkeyp
     replacement = {
         "o:item": {"o:id": parent_id},
         "o:ingester": "upload",
-        "dcterms:identifier": [ads.literal(10, "Identifier", f"m-story-{slug}")],
+        "dcterms:identifier": [ads.literal(10, "Identifier", f"m-{slug}")],
     }
     existing = {**replacement, "o:id": 4, "o:size": 3, "o:sha256": "digest"}
     old = {"o:id": 3}

@@ -962,7 +962,9 @@ def media_payload(
         "o:item": {"o:id": item_id},
         "o:resource_template": {"o:id": MEDIA_TEMPLATE},
         "o:title": row["title"],
-        "dcterms:identifier": [literal(10, "Identifier", f"m-{row['identifier']}_1")],
+        "dcterms:identifier": [
+            literal(10, "Identifier", f"m-{row['identifier'].removeprefix('ds-')}_1")
+        ],
         "dcterms:title": [literal(1, "Title", row["title"])],
         "dcterms:description": [
             literal(4, "Description", f"{row['description']}\n\n{AI_NOTE}")
@@ -1479,10 +1481,7 @@ def apply_parent(
     done = [
         m
         for m in old_media
-        if any(
-            v.get("@value") == f"m-story-{slug}"
-            for v in m.get("dcterms:identifier", [])
-        )
+        if any(v.get("@value") == f"m-{slug}" for v in m.get("dcterms:identifier", []))
     ]
     if done:
         if len(done) != 1:
@@ -1531,7 +1530,7 @@ def apply_parent(
         "o:resource_template": {"o:id": MEDIA_TEMPLATE},
         "o:title": f"Data Story: {story['title']} ({kind})",
         # One identifier only (datamodel). The DOI goes to dcterms:relation.
-        "dcterms:identifier": [literal(10, "Identifier", f"m-story-{slug}")],
+        "dcterms:identifier": [literal(10, "Identifier", f"m-{slug}")],
         "dcterms:relation": [uri(13, "Relation", doi, doi)],
         "dcterms:title": [
             literal(1, "Title", f"Data Story: {story['title']} ({kind})")
