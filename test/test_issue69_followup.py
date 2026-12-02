@@ -87,6 +87,28 @@ def test_media_take_the_era_of_the_parent():
     assert change["new"] == [{"type": "customvocab:14", "@value": "20. Jahrhundert"}]
 
 
+def test_kept_era_carries_its_visibility():
+    era = {"type": "customvocab:14", "@value": "20. Jahrhundert", "is_public": False}
+    other = {**era, "@value": "19. Jahrhundert", "is_public": True}
+    items = [{"o:id": 1, "dcterms:temporal": [era]}]
+    media = [{"o:id": 2, "o:item": {"o:id": 1}, "dcterms:temporal": [other, era]}]
+    [change] = build_edits(items, media)
+    assert change["new"] == [
+        {"type": "customvocab:14", "@value": "20. Jahrhundert", "is_public": False}
+    ]
+
+
+def test_eras_stay_without_a_parent_era():
+    uris = [{"type": "uri", "@id": "https://example.org/a"}]
+    uris.append({"type": "uri", "@id": "https://example.org/b"})
+    items = [{"o:id": 1, "dcterms:temporal": [{"type": "uri", "@id": "x"}]}]
+    media = [
+        {"o:id": 2, "o:item": {"o:id": 1}, "dcterms:temporal": uris},
+        {"o:id": 3, "o:item": {"o:id": 9}, "dcterms:temporal": uris},
+    ]
+    assert build_edits(items, media) == []
+
+
 def test_item_language_comes_from_its_media():
     items = [{"o:id": 1, "dcterms:language": rights("1960")}]
     media = [{"o:id": 2, "o:item": {"o:id": 1}, "dcterms:language": rights("de")}]

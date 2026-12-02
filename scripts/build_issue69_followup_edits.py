@@ -120,9 +120,17 @@ def build_edits(
     for record in media:
         temporal = record.get("dcterms:temporal") or []
         era = eras.get((record.get("o:item") or {}).get("o:id"))
-        if len(temporal) > 1 and era in {v.get("@value") for v in temporal}:
+        if (
+            len(temporal) > 1
+            and isinstance(era, str)
+            and era
+            and era in {v.get("@value") for v in temporal}
+        ):
             keep = next(v for v in temporal if v.get("@value") == era)
-            edits.append(edit("media", record, "dcterms:temporal", [shape(keep)]))
+            new = {**shape(keep)}
+            if isinstance(keep.get("is_public"), bool):
+                new["is_public"] = keep["is_public"]
+            edits.append(edit("media", record, "dcterms:temporal", [new]))
         rights = [v.get("@value") or "" for v in record.get("dcterms:rights") or []]
         licenses = record.get("dcterms:license") or []
         if (
