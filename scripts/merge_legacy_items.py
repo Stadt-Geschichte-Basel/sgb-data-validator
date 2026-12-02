@@ -179,6 +179,24 @@ def download(record: dict[str, Any], folder: Path) -> Path:
     return path
 
 
+def put_media(api: OmekaClient, item_id: int, order: list[int], folder: Path) -> None:
+    """Set the media order of an item. Live media not in order go last."""
+    item = api.get("items", item_id)
+    live = [ref_id(r) for r in item.get("o:media", [])]
+    order = [rid for rid in order if rid in live]
+    order += [rid for rid in live if rid not in order]
+    update_record(
+        api,
+        "items",
+        item,
+        {**item, "o:media": [{"o:id": rid} for rid in order]},
+        apply=True,
+        backup_dir=folder,
+        skip_recent_hours=0,
+        exclusive_write=True,
+    )
+
+
 def check_pair(api: OmekaClient, step: dict[str, Any]) -> tuple[dict, dict]:
     legacy, twin = api.get("items", step["legacy"]), api.get("items", step["twin"])
     if legacy["o:is_public"] or legacy.get("o:item_set"):
@@ -261,6 +279,9 @@ def main() -> int:
                 api, "media", payload, target_id=step["twin"], file=path, apply=True
             )
             print(f"  created and verified media/{created['o:id']}")
+            if action == "add":
+                order = [ref_id(r) for r in saved["items"][step["twin"]]["o:media"]]
+                put_media(api, step["twin"], order + [created["o:id"]], folder)
             if action == "replace":
                 api.delete("media", base["o:id"])
                 if optional_get(api, "media", base["o:id"]) is not None:
@@ -277,23 +298,9 @@ def main() -> int:
                     skip_recent_hours=0,
                     exclusive_write=True,
                 )
-                twin = api.get("items", step["twin"])
                 order = [ref_id(r) for r in saved["items"][step["twin"]]["o:media"]]
-                order = [
-                    created["o:id"] if rid == base["o:id"] else rid for rid in order
-                ]
-                live = [ref_id(r) for r in twin.get("o:media", [])]
-                order += [rid for rid in live if rid not in order]
-                update_record(
-                    api,
-                    "items",
-                    twin,
-                    {**twin, "o:media": [{"o:id": r} for r in order]},
-                    apply=True,
-                    backup_dir=folder,
-                    skip_recent_hours=0,
-                    exclusive_write=True,
-                )
+                order = [created["o:id"] if r == base["o:id"] else r for r in order]
+                put_media(api, step["twin"], order, folder)
                 new_id = created["o:id"]
                 print(f"  deleted media/{base['o:id']}, media/{new_id} is {final}")
         for step in PLAN:
