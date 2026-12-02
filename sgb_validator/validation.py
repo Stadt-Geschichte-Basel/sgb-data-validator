@@ -273,6 +273,32 @@ def _check_invalid_uris(
             )
 
 
+def _check_is_part_of(
+    result: Findings, data: dict[str, Any], resource_type: str, resource_id: int | str
+) -> None:
+    """isPartOf links the DOI of the volume or Data Story (issue 69)"""
+    values = data.get("dcterms:isPartOf")
+    if not isinstance(values, list):
+        return
+    for idx, entry in enumerate(values):
+        if not isinstance(entry, dict) or "value_resource_id" in entry:
+            continue
+        uri = entry.get("@id")
+        if (
+            isinstance(uri, str)
+            and _is_http_url(uri)
+            and not uri.startswith("https://doi.org/")
+        ):
+            result.errors.append(
+                DataValidationError(
+                    resource_type,
+                    resource_id,
+                    f"dcterms:isPartOf[{idx}]",
+                    f"Link the DOI (https://doi.org/...), not {uri[:80]}",
+                )
+            )
+
+
 REQUIRED_TERMS = {
     "Item": ("identifier", "description", "temporal"),
     "Media": ("identifier", "description", "rights", "license"),
@@ -390,6 +416,7 @@ def validate_records(
             _validate_fields(result, record, label, rid)
             _check_literal_fields_for_urls(result, record, label, rid)
             _check_invalid_uris(result, record, label, rid)
+            _check_is_part_of(result, record, label, rid)
             size = record.get("o:size")
             if (
                 label == "Media"
