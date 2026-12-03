@@ -334,7 +334,10 @@ def _check_credit_text(
 ) -> None:
     """Warn about untidy creator and publisher values. Use no network."""
     for name in CREDIT_TERMS:
-        for idx, value in enumerate(record.get(name) or []):
+        values = record.get(name)
+        if not isinstance(values, list):
+            continue
+        for idx, value in enumerate(values):
             if not isinstance(value, dict):
                 continue
             text = value.get("@value") or value.get("o:label")

@@ -289,12 +289,13 @@ def clean_link(link: str) -> str:
     query = urlencode(
         [(k, v) for k, v in parse_qsl(parts.query) if not TRACKING.match(k)]
     )
-    return urlunsplit((parts.scheme, parts.netloc, parts.path, query, ""))
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, query, parts.fragment))
 
 
 def is_deep(link: str) -> bool:
     """True for a link to a page or object, not to the home page of a site."""
-    return len([x for x in urlsplit(link).path.split("/") if x]) >= 2
+    parts = urlsplit(link)
+    return bool([x for x in parts.path.split("/") if x] or parts.query)
 
 
 def strip_session(link: str) -> str:
@@ -303,7 +304,7 @@ def strip_session(link: str) -> str:
     query = urlencode(
         [(k, v) for k, v in parse_qsl(parts.query) if k not in {"ctx", "idx"}]
     )
-    return urlunsplit((parts.scheme, parts.netloc, parts.path, query, ""))
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, query, parts.fragment))
 
 
 def label_of(value: Value) -> str:
@@ -425,7 +426,7 @@ def transform_field(
                 stripped = LIFE_DATES.sub("", canon)
                 for name in dict.fromkeys((canon, stripped)):
                     found = plan.majority_link(field, name, None)
-                    if found:
+                    if found and (name == canon or "wikidata.org" in found):
                         part_link, canon = found, name
                         reasons.append("promote")
                         break
@@ -500,7 +501,7 @@ def build(
             current = record.get(target) or []
             texts = [v.get("@value") or "" for v, _ in pairs]
             if target == PUBLISHER:
-                have = new_fields.get(PUBLISHER) or [shape(v) for v in current]
+                have = new_fields.get(PUBLISHER, [shape(v) for v in current])
                 known = " ".join(
                     label_of(v).lower() for v in have + list(record.get(SOURCE) or [])
                 )
@@ -534,10 +535,17 @@ def build(
                     continue
                 text = (base + "\n\n" if base else "") + "\n\n".join(texts)
                 new_fields[target] = [
-                    {**shape(current[0]), "@value": text}
+                    {
+                        **shape(current[0]),
+                        "@value": text,
+                        "is_public": current[0].get("is_public", True),
+                    }
                     if current
                     else {"type": "literal", "@value": text}
-                ] + [shape(v) for v in current[1:]]
+                ] + [
+                    {**shape(v), "is_public": v.get("is_public", True)}
+                    for v in current[1:]
+                ]
             else:
                 have = [shape(v) for v in current]
                 known_keys = {v.get("@id") or v.get("@value") for v in have} | {
@@ -628,8 +636,8 @@ def main() -> int:
     out, sheet = Path(args[0]), Path(args[1])
     if "--snapshot" in flags:
         snap = Path(sys.argv[sys.argv.index("--snapshot") + 1])
-        items = json.loads((snap / "items_raw.json").read_text())
-        media = json.loads((snap / "media_raw.json").read_text())
+        items = json.loads((snap / "items_raw.json").read_text(encoding="utf-8"))
+        media = json.loads((snap / "media_raw.json").read_text(encoding="utf-8"))
     else:
         from dotenv import load_dotenv
 
@@ -650,8 +658,11 @@ def main() -> int:
     edits_i, rows_i = build("items", items, plan, promote)
     edits_m, rows_m = build("media", media, plan, promote)
     edits = edits_i + edits_m
-    out.write_text(json.dumps({"edits": edits}, ensure_ascii=False, indent=2) + "\n")
-    with sheet.open("w", newline="") as handle:
+    out.write_text(
+        json.dumps({"edits": edits}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    with sheet.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
         writer.writerow(["kind", "id", "identifier", "field", "tier", "old", "new"])
         writer.writerows(rows_i + rows_m)

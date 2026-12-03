@@ -4,7 +4,7 @@ import pytest
 
 from sgb_validator.validation import validate_records
 from sgb_validator.vocabularies import VocabularyLoader
-from test.test_issue16_validation import create_minimal_media
+from test.test_issue16_validation import create_minimal_item, create_minimal_media
 
 VOCABULARIES = VocabularyLoader()
 
@@ -84,3 +84,11 @@ def test_plain_link_is_fine() -> None:
     media = create_minimal_media(5)
     media["dcterms:publisher"] = [link("Publisher", "https://www.hmb.ch/")]
     assert messages(media) == []
+
+
+@pytest.mark.parametrize("term", ["dcterms:creator", "dcterms:publisher"])
+def test_item_with_a_non_list_credit_does_not_abort(term: str) -> None:
+    item = create_minimal_item(9)
+    item[term] = 42
+    findings = validate_records([item], [], VOCABULARIES, check_collection=False)
+    assert findings.validated_items == 1
