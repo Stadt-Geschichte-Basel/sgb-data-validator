@@ -325,6 +325,38 @@ RECOMMENDED_TERMS = {
 }
 
 
+CREDIT_TERMS = ("dcterms:creator", "dcterms:publisher")
+CREDIT_TRACKING_RE = re.compile(r"[?&](gclid|gbraid|gad_\w+|utm_\w+|fbclid)=")
+
+
+def _check_credit_text(
+    result: Findings, record: dict[str, Any], label: str, rid: int | str
+) -> None:
+    """Warn about untidy creator and publisher values. Use no network."""
+    for name in CREDIT_TERMS:
+        for idx, value in enumerate(record.get(name) or []):
+            if not isinstance(value, dict):
+                continue
+            text = value.get("@value") or value.get("o:label")
+            problems = []
+            if isinstance(text, str):
+                if text != text.strip() or re.search(r"\s{2,}|\xa0", text):
+                    problems.append("has extra or non-breaking spaces")
+                if text.endswith((",", '"')) or text.startswith('"') or "\n" in text:
+                    problems.append("has a stray comma, quote, or line break")
+                if text.strip() == "-":
+                    problems.append("is a lone dash; use 'Unbekannt'")
+            link = value.get("@id")
+            if isinstance(link, str) and (
+                link.endswith("?") or CREDIT_TRACKING_RE.search(link)
+            ):
+                problems.append("has a link with an empty query or tracking parameter")
+            for problem in problems:
+                result.warnings.append(
+                    DataValidationWarning(label, rid, f"{name}[{idx}] {problem}", name)
+                )
+
+
 def _validate_fields(
     result: Findings,
     record: dict[str, Any],
@@ -434,6 +466,7 @@ def validate_records(
             _check_literal_fields_for_urls(result, record, label, rid)
             _check_invalid_uris(result, record, label, rid)
             _check_is_part_of(result, record, label, rid)
+            _check_credit_text(result, record, label, rid)
             size = record.get("o:size")
             if (
                 label == "Media"
