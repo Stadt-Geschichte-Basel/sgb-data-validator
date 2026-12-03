@@ -524,6 +524,27 @@ PLACEHOLDER_SHA256 = frozenset(
 )
 
 
+def format_extent(width: float, height: float, unit: str) -> str:
+    """Write a size as "W × H px" (whole numbers) or "W × H mm" (2 decimals)."""
+    if unit == "px":
+        return f"{round(width)} × {round(height)} px"
+    if unit == "mm":
+        sides = [f"{side:.2f}".rstrip("0").rstrip(".") for side in (width, height)]
+        return f"{sides[0]} × {sides[1]} mm"
+    raise ValueError(f"Unknown unit: {unit}")
+
+
+_PX_SIZE = r"[1-9]\d* × [1-9]\d* px"
+_MM_NUMBER = r"(?:0|[1-9]\d*)(?:\.(?:\d[1-9]|[1-9]))?"
+_MM_SIZE = rf"{_MM_NUMBER} × {_MM_NUMBER} mm"
+#: One size: "W × H px" or "W × H mm" in the form that format_extent writes.
+EXTENT_RE = re.compile(rf"(?:{_PX_SIZE}|{_MM_SIZE})")
+#: Placeholder media may also hold the sizes of the withheld master: "A / B".
+PLACEHOLDER_EXTENT_RE = re.compile(
+    rf"(?:{_PX_SIZE}|{_MM_SIZE})(?: / (?:{_PX_SIZE}|{_MM_SIZE}))?"
+)
+
+
 def has_placeholder_media(media_data: dict[str, Any]) -> bool:
     """Recognize the placeholder by checksum, source name or stored filename."""
     if not isinstance(media_data, dict):

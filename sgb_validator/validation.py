@@ -8,7 +8,11 @@ from urllib.parse import urlsplit
 from pydantic import ValidationError
 
 from .models import Item, Media
-from .transformations import has_placeholder_media
+from .transformations import (
+    EXTENT_RE,
+    PLACEHOLDER_EXTENT_RE,
+    has_placeholder_media,
+)
 from .vocabularies import VocabularyLoader
 
 TYPE_LABELS = {"image", "dataset", "interactive resource"}
@@ -362,6 +366,19 @@ def _validate_fields(
         name = f"dcterms:{term}"
         if _check_missing_field(record, name):
             result.warnings.append(DataValidationWarning(label, rid, f"Missing {name}"))
+    if label == "Media":
+        pattern = PLACEHOLDER_EXTENT_RE if is_placeholder else EXTENT_RE
+        for value in record.get("dcterms:extent") or []:
+            text = value.get("@value") if isinstance(value, dict) else None
+            if isinstance(text, str) and not pattern.fullmatch(text):
+                result.warnings.append(
+                    DataValidationWarning(
+                        label,
+                        rid,
+                        f"Extent {text!r} is not 'W × H px' or 'W × H mm'",
+                        "dcterms:extent",
+                    )
+                )
 
 
 def validate_records(

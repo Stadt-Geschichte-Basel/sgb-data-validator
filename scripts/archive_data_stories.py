@@ -55,6 +55,7 @@ from sgb_validator.snapshots import (  # noqa: E402
     records,
     write_json,
 )
+from sgb_validator.transformations import format_extent  # noqa: E402
 from sgb_validator.validation import validate_records  # noqa: E402
 from sgb_validator.vocabularies import VocabularyLoader  # noqa: E402
 from sgb_validator.writes import (  # noqa: E402
@@ -1002,7 +1003,9 @@ def media_payload(
         payload["dcterms:date"] = [literal(7, "Date", row["date"])]
     if row.get("width") and row.get("height"):
         payload["dcterms:extent"] = [
-            literal(25, "Extent", f"{row['width']} x {row['height']} px")
+            literal(
+                25, "Extent", format_extent(int(row["width"]), int(row["height"]), "px")
+            )
         ]
     source = []
     if row.get("permalink"):

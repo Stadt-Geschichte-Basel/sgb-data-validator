@@ -249,7 +249,7 @@ sample_media = {
             "property_id": 25,
             "property_label": "Extent",
             "is_public": True,
-            "@value": "9752x5559",
+            "@value": "9752 × 5559 px",
         }
     ],
     "dcterms:source": [

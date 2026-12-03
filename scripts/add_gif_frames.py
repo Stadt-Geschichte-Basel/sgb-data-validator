@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT))
 
 from sgb_validator.api import Omeka  # noqa: E402
 from sgb_validator.changes import ref_id, writable  # noqa: E402
+from sgb_validator.transformations import format_extent  # noqa: E402
 from sgb_validator.writes import (  # noqa: E402
     create_record,
     require_exclusive_write,
@@ -80,7 +81,7 @@ def frame_payload(
     title = like["dcterms:title"][0]["@value"]
     text = like["dcterms:description"][0]["@value"].replace(NOTE, "").rstrip()
     with Image.open(path) as image:
-        extent = f"{image.width}x{image.height}"
+        extent = format_extent(image.width, image.height, "px")
     data.update({"o:ingester": "upload", "o:source": path.name})
     set_literal(data, "dcterms:identifier", f"{base_id}_{number + 1}")
     set_literal(data, "dcterms:title", f"{title} (Zeitschnitt {number} von {total})")
