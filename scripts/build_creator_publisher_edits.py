@@ -53,7 +53,7 @@ LABELS: dict[str, dict[str, str]] = {
         "Sebsastian Brant": "Sebastian Brant",
         "Joe Rohrer bildebene.ch": "Joe Rohrer, bildebene.ch",
         "Marco Bernasconi, archaeolob.ch": "Marco Bernasconi",
-        "Aquarell von Hieronymus Hess": "Hieronymus Hess",
+        "Aquarell von Hieronymus Hess": "Hieronymus Hess (Aquarell)",
         "Conrad Morandt, Historisches Lexikon der Schweiz": "Conrad Morand",
         "Sébah & Joallier": "Sébah & Joaillier",
         "Varady & Cie": "Varady & Cie.",
@@ -91,25 +91,20 @@ LABELS: dict[str, dict[str, str]] = {
         "Plakatsammlung der SfG Basel": (
             "Plakatsammlung der Schule für Gestaltung Basel"
         ),
-        "Archäologie und Museum Baselland": "Archäologie Baselland",
         "Archäologie BL": "Archäologie Baselland",
         "Archäologie Basel-Landschaft": "Archäologie Baselland",
         "München, Bayerische Staatsbibliothek": "Bayerische Staatsbibliothek München",
         "Bayerische Staatsbibliothek": "Bayerische Staatsbibliothek München",
         "Bibliotheque de Geneve": "Bibliothèque de Genève",
         "Herzog Anton Ulrich Museum": "Herzog Anton Ulrich-Museum",
-        "Firmenarchiv Novartis": "Novartis Archiv",
-        "FA Novartis": "Novartis Archiv",
         "Sozialarchiv Zürich": "Schweizerisches Sozialarchiv",
         "Bundesarchiv Schweiz": "Schweizerisches Bundesarchiv",
         "Musée Jurassien D'art et D'histoire": (
             "Musée jurassien d’art et d’histoire à Delémont"
         ),
-        "Archiv Christoph Merian Stiftung": "Christoph Merian Stiftung",
         "Kunstmuseum Basel-Stadt": "Kunstmuseum Basel",
         "Kunstmuseum Basel,": "Kunstmuseum Basel",
         "Denkmalpflege Basel-Stadt": "Kantonale Denkmalpflege Basel-Stadt",
-        "Joe Rohrer, bildebene.ch": "bildebene.ch",
         "archaeolob.ch": "archaeolab.ch",
         "Kathrin Schulhess": "Kathrin Schulthess",
     },
@@ -174,6 +169,20 @@ MOVES: dict[str, dict[str, tuple[str, str]]] = {
     },
     PUBLISHER: {},
 }
+#: Text that a label change would lose. It is kept in another field.
+PRESERVE: dict[str, dict[str, tuple[str, str]]] = {
+    CREATOR: {
+        "Conrad Morandt, Historisches Lexikon der Schweiz": (
+            SOURCE,
+            "Conrad Morandt, Historisches Lexikon der Schweiz",
+        ),
+        "Philippe Saurbeck; Zeichnung Heidi Colombi, Umzeichnung nach Karol Schauer": (
+            DESCRIPTION,
+            "Bearbeitung: Umzeichnung nach Karol Schauer",
+        ),
+    },
+    PUBLISHER: {},
+}
 #: Publisher citations. A citation starts with one of these prefixes.
 CITATION_PREFIXES = (
     "Jochen Sander, Hans Holbein",
@@ -216,6 +225,20 @@ def clean_link(link: str) -> str:
         return urlunsplit(("https", "www.wikidata.org", parts.path, "", ""))
     query = urlencode(
         [(k, v) for k, v in parse_qsl(parts.query) if not TRACKING.match(k)]
+    )
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, query, ""))
+
+
+def is_deep(link: str) -> bool:
+    """True for a link to a page or object, not to the home page of a site."""
+    return len([x for x in urlsplit(link).path.split("/") if x]) >= 2
+
+
+def strip_session(link: str) -> str:
+    """Drop session parameters of a search result link."""
+    parts = urlsplit(link)
+    query = urlencode(
+        [(k, v) for k, v in parse_qsl(parts.query) if k not in {"ctx", "idx"}]
     )
     return urlunsplit((parts.scheme, parts.netloc, parts.path, query, ""))
 
@@ -285,10 +308,10 @@ class Plan:
 
 def transform_field(
     plan: Plan, field: str, values: list[Value], promote: bool
-) -> tuple[list[tuple[Value, str]], list[tuple[str, str]]]:
+) -> tuple[list[tuple[Value, str]], list[tuple[str, Value, str]]]:
     """New values with their reasons, and the text that moves to other fields."""
     out: list[tuple[Value, str]] = []
-    moved: list[tuple[str, str]] = []
+    moved: list[tuple[str, Value, str]] = []
     for value in values:
         link = clean_link(value["@id"]) if value.get("@id") else None
         label = label_of(value)
@@ -299,9 +322,12 @@ def transform_field(
         if label in MOVES[field] or (
             field == PUBLISHER and label.startswith(CITATION_PREFIXES)
         ):
-            target = MOVES[field].get(label) or (SOURCE, label)
-            moved.append(target)
+            where, text = MOVES[field].get(label) or (SOURCE, label)
+            moved.append((where, {"type": "literal", "@value": text}, label))
             continue
+        if label in PRESERVE[field]:
+            where, text = PRESERVE[field][label]
+            moved.append((where, {"type": "literal", "@value": text}, label))
         parts = SPLITS.get(label) or [label]
         if len(parts) > 1:
             reasons.append("split")
@@ -324,6 +350,18 @@ def transform_field(
                     canon = LIFE_DATES.sub("", canon)
                 better = plan.majority_link(field, canon, part_link)
                 if better and better != part_link:
+                    if is_deep(part_link):
+                        moved.append(
+                            (
+                                SOURCE,
+                                {
+                                    "type": "uri",
+                                    "@id": strip_session(part_link),
+                                    "o:label": canon,
+                                },
+                                label,
+                            )
+                        )
                     part_link = better
                     reasons.append("link")
             if part_link:
@@ -357,48 +395,74 @@ def build(
     for record in records:
         new_fields: dict[str, list[Value]] = {}
         reasons: dict[str, str] = {}
-        extra: dict[str, list[str]] = defaultdict(list)
+        extra: dict[str, list[tuple[Value, str]]] = defaultdict(list)
         for field in (CREATOR, PUBLISHER):
             old = record.get(field) or []
             if not old:
                 continue
             values, moved = transform_field(plan, field, old, promote)
             values = dedupe(values)
-            for target, text in moved:
-                extra[target].append(text)
+            for target, moved_value, original in moved:
+                extra[target].append((moved_value, original))
             if not values and field == CREATOR:
                 values = [({"type": "literal", "@value": "Unbekannt"}, "empty")]
             new_fields[field] = [v for v, _ in values]
             reasons[field] = "+".join(
                 dict.fromkeys(r for _, r in values if r != "same")
             )
-        for target, texts in extra.items():
+        extra.setdefault(DESCRIPTION, [])
+        for target in sorted(extra, key=lambda t: t != PUBLISHER):
+            pairs = extra[target]
             current = record.get(target) or []
-            if target == DESCRIPTION:
+            texts = [v.get("@value") or "" for v, _ in pairs]
+            if target == PUBLISHER:
+                have = new_fields.get(PUBLISHER) or [shape(v) for v in current]
+                known = " ".join(
+                    label_of(v).lower() for v in have + list(record.get(SOURCE) or [])
+                )
+                for value, original in pairs:
+                    text = value["@value"]
+                    if not current:
+                        have = have + [value]
+                    elif "privat" not in known:
+                        extra[DESCRIPTION].append(
+                            (
+                                {
+                                    "type": "literal",
+                                    "@value": (
+                                        "Bearbeitung: Urheber angegeben als "
+                                        f"„{original}“"
+                                    ),
+                                },
+                                original,
+                            )
+                        )
+                        known += " privat"
+                    del text
+                new_fields[PUBLISHER] = have
+            elif target == DESCRIPTION:
+                texts = list(dict.fromkeys(texts))
                 base = (current[0].get("@value") or "") if current else ""
+                texts = [t for t in texts if t not in base]
+                if not texts:
+                    continue
                 text = (base + "\n\n" if base else "") + "\n\n".join(texts)
                 new_fields[target] = [
                     {**shape(current[0]), "@value": text}
                     if current
                     else {"type": "literal", "@value": text}
                 ] + [shape(v) for v in current[1:]]
-            elif target == PUBLISHER:
-                have = new_fields.get(PUBLISHER) or [shape(v) for v in current]
-                labels = {label_of(v) for v in have}
-                add = [
-                    {"type": "literal", "@value": t}
-                    for t in texts
-                    if not current and t not in labels
-                ]
-                new_fields[PUBLISHER] = have + add
             else:
                 have = [shape(v) for v in current]
-                known = {label_of(v) for v in have}
-                add = [
-                    {"type": "literal", "@value": t}
-                    for t in dict.fromkeys(texts)
-                    if t not in known
-                ]
+                known_keys = {v.get("@id") or v.get("@value") for v in have} | {
+                    label_of(v) for v in have
+                }
+                add = []
+                for value, _ in pairs:
+                    key = value.get("@id") or value.get("@value")
+                    if key not in known_keys:
+                        known_keys.add(key)
+                        add.append(value)
                 new_fields[target] = have + add
             reasons[target] = "route"
         for field, new in new_fields.items():
