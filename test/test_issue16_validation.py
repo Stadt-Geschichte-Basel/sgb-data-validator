@@ -245,7 +245,7 @@ def create_minimal_media(media_id: int) -> dict:
                 "property_id": 25,
                 "property_label": "Extent",
                 "is_public": True,
-                "@value": "1920x1080",
+                "@value": "1920 × 1080 px",
             }
         ],
         "dcterms:source": [
@@ -622,3 +622,31 @@ def test_placeholder_media_skips_format_and_extent() -> None:
     text = " ".join(str(w) for w in result.warnings)
     assert "dcterms:format" in text
     assert "dcterms:extent" in text
+
+
+def _extent_warnings(media: dict) -> list[str]:
+    result = validate_records([], [media], VOCABULARIES, check_collection=False)
+    return [str(w) for w in result.warnings if "Extent" in str(w)]
+
+
+def test_extent_must_have_the_canonical_form() -> None:
+    """A non-canonical extent is a warning, never an error."""
+    for good in ("1920 × 1080 px", "155 × 99 mm", "27.34 × 2.4 mm"):
+        media = create_minimal_media(10)
+        media["dcterms:extent"][0]["@value"] = good
+        assert _extent_warnings(media) == []
+    for bad in ("1920x1080", "1920 × 1080", "1920 × 1080 px / 10 × 10 px", "tbd"):
+        media = create_minimal_media(11)
+        media["dcterms:extent"][0]["@value"] = bad
+        result = validate_records([], [media], VOCABULARIES, check_collection=False)
+        assert len(_extent_warnings(media)) == 1
+        assert not any("Extent" in str(e) for e in result.errors)
+
+
+def test_placeholder_extent_may_hold_two_sizes() -> None:
+    media = create_minimal_media(12)
+    media["o:source"] = "sgb-fdp-platzhalter[1].png"
+    media["dcterms:extent"][0]["@value"] = "1701 × 1294 px / 1193 × 720 px"
+    assert _extent_warnings(media) == []
+    media["dcterms:extent"][0]["@value"] = "1701x1294"
+    assert len(_extent_warnings(media)) == 1

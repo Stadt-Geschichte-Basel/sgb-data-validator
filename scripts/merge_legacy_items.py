@@ -42,6 +42,7 @@ sys.path.insert(0, str(ROOT))
 
 from sgb_validator.api import Omeka, OmekaClient, optional_get  # noqa: E402
 from sgb_validator.changes import ref_id, writable  # noqa: E402
+from sgb_validator.transformations import format_extent  # noqa: E402
 from sgb_validator.writes import (  # noqa: E402
     create_record,
     require_exclusive_write,
@@ -100,7 +101,7 @@ PLAN: list[dict[str, Any]] = [
 
 
 def image_size(path: Path) -> str | None:
-    """Width x height of a JPEG or TIFF file, or None."""
+    """The extent "W × H px" of a JPEG or TIFF file, or None."""
     data = path.read_bytes()
     if data[:2] == b"\xff\xd8":
         i = 2
@@ -111,7 +112,7 @@ def image_size(path: Path) -> str | None:
             marker = data[i + 1]
             if marker in (0xC0, 0xC1, 0xC2):
                 height, width = struct.unpack(">HH", data[i + 5 : i + 9])
-                return f"{width}x{height}"
+                return format_extent(width, height, "px")
             if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
                 i += 2
                 continue
@@ -128,7 +129,7 @@ def image_size(path: Path) -> str | None:
                 fmt = order + ("H" if kind == 3 else "I")
                 size[tag] = struct.unpack(fmt, entry[8 : 8 + struct.calcsize(fmt)])[0]
         if 256 in size and 257 in size:
-            return f"{size[256]}x{size[257]}"
+            return format_extent(size[256], size[257], "px")
     return None
 
 

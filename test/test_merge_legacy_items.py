@@ -36,7 +36,7 @@ def test_payload_copies_metadata_and_sets_file_facts():
         source="new.tif",
         identifier="m1_1-neu",
         media_type="image/tiff",
-        extent="1392x2940",
+        extent="1392 × 2940 px",
     )
     assert data["o:source"] == "new.tif" and data["o:ingester"] == "upload"
     assert "o:item" not in data and "o:sha256" not in data
@@ -45,7 +45,7 @@ def test_payload_copies_metadata_and_sets_file_facts():
     assert data["dcterms:title"] == LIKE["dcterms:title"]
     assert data["dcterms:format"][0]["@value"] == "image/tiff"
     assert data["dcterms:format"][0]["type"] == "customvocab:15"
-    assert data["dcterms:extent"][0]["@value"] == "1392x2940"
+    assert data["dcterms:extent"][0]["@value"] == "1392 × 2940 px"
 
 
 def test_payload_for_a_data_file_keeps_the_format_and_drops_the_extent():
@@ -74,7 +74,7 @@ def test_image_size_reads_jpeg_and_tiff(tmp_path):
     jpeg.write_bytes(
         b"\xff\xd8\xff\xc0\x00\x11\x08" + struct.pack(">HH", 20, 30) + b"\x00" * 20
     )
-    assert image_size(jpeg) == "30x20"
+    assert image_size(jpeg) == "30 × 20 px"
     tiff = tmp_path / "a.tif"
     entries = struct.pack("<HHII", 256, 4, 1, 640) + struct.pack(
         "<HHIHH", 257, 3, 1, 480, 0
@@ -82,4 +82,4 @@ def test_image_size_reads_jpeg_and_tiff(tmp_path):
     tiff.write_bytes(
         b"II*\x00" + struct.pack("<I", 8) + struct.pack("<H", 2) + entries + b"\x00" * 4
     )
-    assert image_size(tiff) == "640x480"
+    assert image_size(tiff) == "640 × 480 px"

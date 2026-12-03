@@ -56,6 +56,8 @@ PROPERTIES = {
     "dcterms:description": (4, "Description"),
     "dcterms:type": (8, "Type"),
     "dcterms:identifier": (10, "Identifier"),
+    "dcterms:format": (9, "Format"),
+    "dcterms:extent": (25, "Extent"),
     "dcterms:source": (11, "Source"),
     "dcterms:language": (12, "Language"),
     "dcterms:relation": (13, "Relation"),
