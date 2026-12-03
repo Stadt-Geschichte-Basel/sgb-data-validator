@@ -51,7 +51,13 @@ LABELS: dict[str, dict[str, str]] = {
     CREATOR: {
         "Emmanuel Büchel": "Emanuel Büchel",
         "Sebsastian Brant": "Sebastian Brant",
-        "Joe Rohrer bildebene.ch": "Joe Rohrer, bildebene.ch",
+        "Joe Rohrer bildebene.ch": "Joe Rohrer",
+        "Joe Rohrer, bildebene.ch": "Joe Rohrer",
+        "Lucas Vischer inv. et sculp. 1796": "Lukas Vischer (Entwurf und Radierung)",
+        "F. Kaiser del. et sculp. 1798": (
+            "Ludwig Friedrich Kaiser (Zeichnung und Radierung)"
+        ),
+        "Fotoarchiv Hofmann": "Fotoarchiv Hoffmann",
         "Marco Bernasconi, archaeolob.ch": "Marco Bernasconi",
         "Aquarell von Hieronymus Hess": "Hieronymus Hess (Aquarell)",
         "Conrad Morandt, Historisches Lexikon der Schweiz": "Conrad Morand",
@@ -60,7 +66,7 @@ LABELS: dict[str, dict[str, str]] = {
         "Peter Hemann": "Peter Heman",
         "Zeichnung Heid Colombi": "Heidi Colombi (Zeichnung)",
         "bearbeitet von Margaux Depaermentier": "Margaux Depaermentier (Bearbeitung)",
-        "Umzeichnung: Stephan Tramer.": "Stephan Tramèr (Umzeichnung)",
+        "Umzeichnung: Stephan Tramer.": "Stephan Jon Tramèr (Umzeichnung)",
         "Gestaltung: Helene Haasbauer-Wallrath": (
             "Helene Haasbauer-Wallrath (Gestaltung)"
         ),
@@ -103,6 +109,9 @@ LABELS: dict[str, dict[str, str]] = {
             "Musée jurassien d’art et d’histoire à Delémont"
         ),
         "Kunstmuseum Basel-Stadt": "Kunstmuseum Basel",
+        "Kantonale Denkmalpflege Basel-Stadt, Um- zeichnung Stephan Jon Tramèr": (
+            "Kantonale Denkmalpflege Basel-Stadt"
+        ),
         "Kunstmuseum Basel,": "Kunstmuseum Basel",
         "Denkmalpflege Basel-Stadt": "Kantonale Denkmalpflege Basel-Stadt",
         "archaeolob.ch": "archaeolab.ch",
@@ -137,7 +146,17 @@ SPLITS: dict[str, list[str]] = {
     ],
     "bunterhund Illustration; Joe Rohrer, bildebene.ch": [
         "bunterhund Illustration",
-        "Joe Rohrer, bildebene.ch",
+        "Joe Rohrer",
+    ],
+    "Foto Anita Glatt; Bettina Osswald": ["Anita Glatt (Foto)", "Bettina Osswald"],
+    "Diderot und d’Alembert": ["Denis Diderot", "Jean le Rond d’Alembert"],
+    (
+        "HMB, Foto Natascha Jansen; ABBS, T30617, Zeichnung Heidi Colombi, "
+        "Foto Philippe Saurbeck"
+    ): [
+        "Natascha Jansen (Foto)",
+        "Heidi Colombi (Zeichnung)",
+        "Philippe Saurbeck (Foto)",
     ],
     "Foto Dierks / Kurt Wyss": ["Foto Dierks", "Kurt Wyss"],
     "Daniel Monnat und Claude Boehme": ["Daniel Monnat", "Claude Boehme"],
@@ -183,6 +202,53 @@ PRESERVE: dict[str, dict[str, tuple[str, str]]] = {
     },
     PUBLISHER: {},
 }
+#: Inscriptions and credit lines that a clean label would lose.
+PRESERVE[CREATOR].update(
+    {
+        "Lucas Vischer inv. et sculp. 1796": (
+            DESCRIPTION,
+            "Bearbeitung: Bezeichnung auf dem Blatt: "
+            "«Lucas Vischer inv. et sculp. 1796»",
+        ),
+        "F. Kaiser del. et sculp. 1798": (
+            DESCRIPTION,
+            "Bearbeitung: Bezeichnung auf dem Blatt: «F. Kaiser del. et sculp. 1798»",
+        ),
+        (
+            "HMB, Foto Natascha Jansen; ABBS, T30617, Zeichnung Heidi Colombi, "
+            "Foto Philippe Saurbeck"
+        ): (
+            DESCRIPTION,
+            "Bearbeitung: Bildnachweis im Original: HMB, Foto Natascha Jansen; "
+            "ABBS, T30617, Zeichnung Heidi Colombi, Foto Philippe Saurbeck",
+        ),
+    }
+)
+#: A creator credit that also names a holder. The holder joins the publisher.
+ADD_PUBLISHER = {
+    (
+        "HMB, Foto Natascha Jansen; ABBS, T30617, Zeichnung Heidi Colombi, "
+        "Foto Philippe Saurbeck"
+    ): "Archäologische Bodenforschung Basel-Stadt",
+}
+#: Values that the creator field already holds. Drop them from the publisher.
+DROPS: dict[str, set[str]] = {CREATOR: set(), PUBLISHER: {"Joe Rohrer, bildebene.ch"}}
+#: Fixed link of a label. Checked by hand on the record titles and on Wikidata.
+BAUFORSCHUNG = (
+    "https://www.bs.ch/bvd/staedtebau-architektur/denkmalpflege/"
+    "forschen-inventarisieren-dokumentieren/bauforschung-bei-der-kantonalen-denkmalpflege"
+)
+LINK_OVERRIDES: dict[str, dict[str, str]] = {
+    # Q62098691 is the Basel watercolour painter. Q19214108 is a pastor, d. 1859.
+    CREATOR: {
+        "Johann Jakob Schneider": "https://www.wikidata.org/wiki/Q62098691",
+        "Kantonale Denkmalpflege Basel-Stadt, Bauforschung": BAUFORSCHUNG,
+    },
+    PUBLISHER: {
+        "akg-images": "https://www.akg-images.com/",
+        "Kantonale Denkmalpflege Basel-Stadt, Bauforschung": BAUFORSCHUNG,
+    },
+}
 #: Publisher citations. A citation starts with one of these prefixes.
 CITATION_PREFIXES = (
     "Jochen Sander, Hans Holbein",
@@ -191,17 +257,14 @@ CITATION_PREFIXES = (
 )
 #: Values that stay as they are but the user must look at.
 REVIEW_ONLY = {
-    "Foto Anita Glatt; Bettina Osswald",
-    "HMB, Foto Natascha Jansen; ABBS, T30617, Zeichnung Heidi Colombi, "
-    "Foto Philippe Saurbeck",
-    "Lucas Vischer inv. et sculp. 1796",
-    "F. Kaiser del. et sculp. 1798",
-    "Fotoarchiv Hofmann",
-    "Diderot und d’Alembert",
     "3E, Kontakt Alain Grimm",
-    "Kantonale Denkmalpflege Basel-Stadt, Um- zeichnung Stephan Jon Tramèr",
     "Foto Comet, Zürich",
     "H. Besson, Basel",
+}
+#: Links for labels that no record links yet. Checked on Wikidata.
+LINK_DEFAULTS: dict[str, dict[str, str]] = {
+    CREATOR: {},
+    PUBLISHER: {"ETH Zürich": "https://www.wikidata.org/wiki/Q11942"},
 }
 #: Labels that name different entities under one name. Never unify their links.
 NO_UNIFY = {"Johann Jakob Schneider", "akg-images"}
@@ -294,6 +357,8 @@ class Plan:
     def majority_link(self, field: str, label: str, link: str | None) -> str | None:
         """The one link of a label. Keep an own link unless it is a stray."""
         ids = self.ids_of[field].get(label)
+        if not ids and link is None:
+            return LINK_DEFAULTS[field].get(label)
         if not ids or label in NO_UNIFY:
             return link
         top, top_count = ids.most_common(1)[0]
@@ -319,6 +384,20 @@ def transform_field(
         if label in REVIEW_ONLY:
             out.append((value, "review"))
             continue
+        if label in DROPS[field]:
+            continue
+        if label in ADD_PUBLISHER:
+            held = ADD_PUBLISHER[label]
+            holder_link = plan.majority_link(PUBLISHER, held, None)
+            holder: Value = {"type": "literal", "@value": held, "_add": True}
+            if holder_link:
+                holder = {
+                    "type": "uri",
+                    "@id": holder_link,
+                    "o:label": held,
+                    "_add": True,
+                }
+            moved.append((PUBLISHER, holder, label))
         if label in MOVES[field] or (
             field == PUBLISHER and label.startswith(CITATION_PREFIXES)
         ):
@@ -337,7 +416,12 @@ def transform_field(
             if canon != part:
                 reasons.append("canonical")
             part_link = link if len(parts) == 1 else None
-            if part_link is None and promote:
+            forced = LINK_OVERRIDES[field].get(canon)
+            if forced:
+                if part_link != forced:
+                    reasons.append("link")
+                part_link = forced
+            elif part_link is None and promote:
                 stripped = LIFE_DATES.sub("", canon)
                 for name in dict.fromkeys((canon, stripped)):
                     found = plan.majority_link(field, name, None)
@@ -421,8 +505,11 @@ def build(
                     label_of(v).lower() for v in have + list(record.get(SOURCE) or [])
                 )
                 for value, original in pairs:
-                    text = value["@value"]
-                    if not current:
+                    always = value.pop("_add", False)
+                    if always:
+                        if label_of(value) not in {label_of(v) for v in have}:
+                            have = have + [value]
+                    elif not current:
                         have = have + [value]
                     elif "privat" not in known:
                         extra[DESCRIPTION].append(
@@ -438,7 +525,6 @@ def build(
                             )
                         )
                         known += " privat"
-                    del text
                 new_fields[PUBLISHER] = have
             elif target == DESCRIPTION:
                 texts = list(dict.fromkeys(texts))
