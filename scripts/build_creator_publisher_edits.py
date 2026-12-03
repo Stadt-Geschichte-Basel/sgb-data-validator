@@ -292,6 +292,11 @@ def clean_link(link: str) -> str:
     return urlunsplit((parts.scheme, parts.netloc, parts.path, query, parts.fragment))
 
 
+def is_wikidata(link: str) -> bool:
+    """True when the host of the link is Wikidata. A query text does not count."""
+    return urlsplit(link).netloc.lower() in WIKIDATA_HOSTS
+
+
 def is_deep(link: str) -> bool:
     """True for a link to a page or object, not to the home page of a site."""
     parts = urlsplit(link)
@@ -368,7 +373,7 @@ class Plan:
             return top if top_count / sum(ids.values()) >= 0.75 else None
         if link == top or ids[link] / sum(ids.values()) > 0.25:
             return link
-        both_wikidata = all("wikidata.org" in x for x in (link, top))
+        both_wikidata = all(is_wikidata(x) for x in (link, top))
         return link if both_wikidata else top
 
 
@@ -426,12 +431,12 @@ def transform_field(
                 stripped = LIFE_DATES.sub("", canon)
                 for name in dict.fromkeys((canon, stripped)):
                     found = plan.majority_link(field, name, None)
-                    if found and (name == canon or "wikidata.org" in found):
+                    if found and (name == canon or is_wikidata(found)):
                         part_link, canon = found, name
                         reasons.append("promote")
                         break
             elif part_link:
-                if "wikidata.org" in part_link:
+                if is_wikidata(part_link):
                     canon = LIFE_DATES.sub("", canon)
                 better = plan.majority_link(field, canon, part_link)
                 if better and better != part_link:

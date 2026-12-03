@@ -35,6 +35,11 @@ def test_fragment_of_a_link_stays() -> None:
     )
 
 
+def test_wikidata_is_checked_on_the_host() -> None:
+    assert builder.is_wikidata("https://www.wikidata.org/wiki/Q1")
+    assert not builder.is_wikidata("https://museum.example/p?source=wikidata.org")
+
+
 def test_single_path_component_is_a_deep_link() -> None:
     assert builder.is_deep("https://museum.example/object-42")
     assert builder.is_deep("https://museum.example/?id=7")
