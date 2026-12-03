@@ -58,6 +58,8 @@ INVISIBLE = re.compile(
 DATA_FORMATS = {".csv": "text/csv", ".geojson": "application/geo+json"}
 GEOJSON_TYPES = {"FeatureCollection", "Feature"}
 PDF = "application/pdf"
+#: PDFs whose figure is not on page 1: one 12-page PDF that holds two figures.
+FIGURE_PAGE = {12277: 8, 12301: 7}
 
 
 def shape(value: dict[str, Any]) -> dict[str, Any]:
@@ -165,6 +167,8 @@ def plan_media(
             if diff > MM_TOLERANCE:
                 was = f"was {old_text}, diff {diff:.2f}"
                 note = "; ".join(filter(None, [note, was]))
+        if not formats or formats[0].get("@value") != PDF:
+            row("dcterms:format", "format fixed", PDF)
         rule = "pdf measured" if extents else "pdf extent added"
         row("dcterms:extent", rule, format_extent(width, height, "mm"), note)
         return rows, []
@@ -176,6 +180,8 @@ def plan_media(
             and sizes is not None
             and len(sizes) == 1
             and sizes[0][2] in (None, "px")
+            and sizes[0][0] > 0
+            and sizes[0][1] > 0
         )
         if usable and sizes:
             new = format_extent(sizes[0][0], sizes[0][1], "px")
@@ -248,7 +254,7 @@ class Downloader:
             return w * 25.4 / 72, h * 25.4 / 72
 
         pages = PdfReader(self.path(record)).pages
-        width, height = mm(pages[0])
+        width, height = mm(pages[FIGURE_PAGE.get(record["o:id"], 1) - 1])
         differ = any(
             max(abs(w - width), abs(h - height)) > MM_TOLERANCE
             for w, h in map(mm, pages[1:])

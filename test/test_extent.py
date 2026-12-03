@@ -112,14 +112,27 @@ def test_raster_stops_when_pillow_disagrees():
 
 def test_pdf_is_measured_and_noted():
     tools = Tools(lambda r: (155.0, 99.0, True), no_files, no_files)
-    rows, _ = plan_media(media(9, "application/pdf", "-"), tools)
+    pdf = "application/pdf"
+    rows, _ = plan_media(media(9, pdf, "-", fmt=pdf), tools)
     assert new_of(rows) == [lit("155 × 99 mm")]
     assert rows[0]["note"] == "pages differ"
-    rows, _ = plan_media(media(10, "application/pdf", "210 x 300 mm"), tools)
+    rows, _ = plan_media(media(10, pdf, "210 x 300 mm", fmt=pdf), tools)
     assert rows[0]["note"].startswith("pages differ; was 210 x 300 mm, diff")
-    rows, _ = plan_media(media(11, "application/pdf"), tools)
+    rows, _ = plan_media(media(11, pdf, fmt=pdf), tools)
     assert rows[0]["rule"] == "pdf extent added"
     assert rows[0]["edit"]["old"] == []
+
+
+def test_pdf_format_is_fixed():
+    tools = Tools(lambda r: (155.0, 99.0, False), no_files, no_files)
+    rows, _ = plan_media(media(15, "application/pdf", "1 x 2", fmt="image/tiff"), tools)
+    assert new_of(rows, "dcterms:format") == [lit("application/pdf", "customvocab:18")]
+
+
+def test_zero_size_is_measured():
+    tools = Tools(no_files, lambda r: (30, 20, "image/jpeg"), no_files)
+    rows, _ = plan_media(media(16, "image/jpeg", "0 x 20", fmt="image/jpeg"), tools)
+    assert new_of(rows) == [lit("30 × 20 px")]
 
 
 def test_data_files():
