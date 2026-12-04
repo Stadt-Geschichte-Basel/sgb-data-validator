@@ -90,6 +90,7 @@ To add a row after a live write:
 
 ## Supporting records
 
+- The [archive guide](../archive.md) tells where the snapshots, backups, and logs are kept. The restricted Zenodo record holds a copy of them: [10.5281/zenodo.24838133](https://doi.org/10.5281/zenodo.24838133).
 - Two other archived comparisons list 383 and 357 proposed field changes. The private archive keeps those comparisons and the upload logs. The dated snapshots and backups stay in their data locations.
 - The Data Story session notes record checks, decisions, and proposed edits. The [archive issue](https://github.com/Stadt-Geschichte-Basel/sgb-data-validator/issues/50) records which edits went live. [Session 1](https://github.com/Stadt-Geschichte-Basel/sgb-data-validator/blob/4174d46c848ef01884f841a576ff74195893d7ca/data/data_stories/CHROME_SESSION.md) · [Session 2](https://github.com/Stadt-Geschichte-Basel/sgb-data-validator/blob/4174d46c848ef01884f841a576ff74195893d7ca/data/data_stories/CHROME_SESSION_2.md) · [Session 3](https://github.com/Stadt-Geschichte-Basel/sgb-data-validator/blob/4174d46c848ef01884f841a576ff74195893d7ca/data/data_stories/CHROME_SESSION_3.md)
 - The examples for moving data between Omeka instances describe previews. The notes on removing the subject list describe preparatory work for the separate DaSCH workflow. [Migration guide](https://github.com/Stadt-Geschichte-Basel/sgb-data-validator/blob/4174d46c848ef01884f841a576ff74195893d7ca/examples/MIGRATION.md) · [DaSCH ontology issue](https://github.com/Stadt-Geschichte-Basel/omeka2dsp/issues/19)
