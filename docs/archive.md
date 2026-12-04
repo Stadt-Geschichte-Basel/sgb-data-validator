@@ -6,7 +6,7 @@ Live writes to Omeka produce local artifacts: before-edit copies, item-set snaps
 
 | Copy           | Location                            | Content                                                                  |
 | -------------- | ----------------------------------- | ------------------------------------------------------------------------ |
-| Working copy   | Private archive repository          | Small artifacts at their source paths, `inventory.csv`, and `SHA256SUMS` |
+| Working copy   | Local archive repository            | Small artifacts at their source paths, `inventory.csv`, and `SHA256SUMS` |
 | Long-term copy | Zenodo record with restricted files | The archive repository at a commit, plus the downloaded media copies     |
 
 - Concept DOI: [10.5281/zenodo.24838133](https://doi.org/10.5281/zenodo.24838133)
@@ -27,11 +27,11 @@ The inventory of the archive repository marks media copies with a `zenodo:` arch
 
 Do these steps after a batch of live writes. Do them again before the Omeka collection retires.
 
-1. Copy the new artifacts into the archive repository on a `work/` branch. Use the scripts in its `tools/` folder.
+1. Copy the new artifacts into the local archive repository. Use the scripts that made the last version.
 2. Append the inventory and update the checksums.
 3. Run `shasum -a 256 -c SHA256SUMS` in the archive repository.
-4. Open a pull request in the archive repository and merge it.
-5. Make the zip parts from the merged commit and the media copies.
+4. Commit the changes in the archive repository.
+5. Make the zip parts from that commit and the media copies.
 6. Hash each zip member and compare it with the inventory.
 7. Open a new version of the Zenodo record.
 8. Remove the files that the new version inherits from the old version.
@@ -46,5 +46,5 @@ Remove local artifacts only after both copies pass the checks. Ask the project l
 ## Rules
 
 - Never add credentials, such as `.env`.
-- Keep the address of the private archive repository out of this repository.
+- Keep the location of the local archive repository out of this repository.
 - Keep the files restricted. A published Zenodo record is permanent.
