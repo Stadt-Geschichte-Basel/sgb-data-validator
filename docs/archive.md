@@ -31,13 +31,13 @@ Do these steps after a batch of live writes. Do them again before the Omeka coll
 2. Append the inventory and update the checksums.
 3. Run `shasum -a 256 -c SHA256SUMS` in the archive repository.
 4. Commit the changes in the archive repository.
-5. Download the earlier media copies from the previous Zenodo version with the access token. Local cleanup removed them. Check them with the earlier `SHA256SUMS`.
+5. Download the earlier media copies from the previous Zenodo version with the access token. Local cleanup removed them. Check the downloaded zip parts with the earlier `SHA256SUMS`. Extract the media copies. Check each one against the hash in the earlier inventory.
 6. Make the zip parts from the commit of step 4, the earlier media copies, and the new media copies.
 7. Write the inventory, `README.txt`, and a new `SHA256SUMS` for the zip parts, the inventory, and `README.txt`. Do not upload the `SHA256SUMS` of the archive repository.
 8. Run `shasum -a 256 -c SHA256SUMS` on the packaged files. Do this before the upload.
 9. Hash each zip member and compare it with the inventory.
 10. Check that each inventory entry is in a zip part, or has a `same_content_as` entry that is. Check that each file in the archive repository and each media copy has an inventory entry.
-11. For each `same_content_as` entry, compare the hash of the source file with the hash of the referenced zip member. Accept the entry only if they match.
+11. For each `same_content_as` entry, compare the hash of the alias with the hash of the referenced zip member. Take the alias hash from its source file. If cleanup removed that file, take it from the earlier inventory. Accept the entry only if they match.
 12. Open a new version of the Zenodo record.
 13. Remove the files that the new version inherits from the old version.
 14. Upload the new files.
