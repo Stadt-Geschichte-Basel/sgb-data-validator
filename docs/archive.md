@@ -31,17 +31,20 @@ Do these steps after a batch of live writes. Do them again before the Omeka coll
 2. Append the inventory and update the checksums.
 3. Run `shasum -a 256 -c SHA256SUMS` in the archive repository.
 4. Commit the changes in the archive repository.
-5. Make the zip parts from that commit and the media copies.
-6. Write the inventory, `README.txt`, and a new `SHA256SUMS` for the zip parts, the inventory, and `README.txt`. Do not upload the `SHA256SUMS` of the archive repository.
-7. Hash each zip member and compare it with the inventory.
-8. Check that each inventory entry is in a zip part, or has a `same_content_as` entry that is. Check that each file in the archive repository and each media copy has an inventory entry.
-9. Open a new version of the Zenodo record.
-10. Remove the files that the new version inherits from the old version.
-11. Upload the new files.
-12. Compare the MD5 hashes from the Zenodo API with the local files.
-13. Get approval from the project lead. Then publish the version.
-14. Download the files with the access token. Run `shasum -a 256 -c SHA256SUMS`.
-15. Write the version DOI in this file and in the [change history](transformations/README.md).
+5. Download the earlier media copies from the previous Zenodo version with the access token. Local cleanup removed them. Check them with the earlier `SHA256SUMS`.
+6. Make the zip parts from the commit of step 4, the earlier media copies, and the new media copies.
+7. Write the inventory, `README.txt`, and a new `SHA256SUMS` for the zip parts, the inventory, and `README.txt`. Do not upload the `SHA256SUMS` of the archive repository.
+8. Run `shasum -a 256 -c SHA256SUMS` on the packaged files. Do this before the upload.
+9. Hash each zip member and compare it with the inventory.
+10. Check that each inventory entry is in a zip part, or has a `same_content_as` entry that is. Check that each file in the archive repository and each media copy has an inventory entry.
+11. For each `same_content_as` entry, compare the hash of the source file with the hash of the referenced zip member. Accept the entry only if they match.
+12. Open a new version of the Zenodo record.
+13. Remove the files that the new version inherits from the old version.
+14. Upload the new files.
+15. Compare the MD5 hashes from the Zenodo API with the local files.
+16. Get approval from the project lead. Then publish the version.
+17. Download the files with the access token. Run `shasum -a 256 -c SHA256SUMS`.
+18. Write the version DOI in this file and in the [change history](transformations/README.md).
 
 Remove local artifacts only after both copies pass the checks. Ask the project lead first.
 
