@@ -1,9 +1,9 @@
 {
 	"name": "sgb-data-validator",
 	"description": "A data validator for the Stadt-Geschichte-Basel project.",
-	"author": "Moritz Mähr <moritz.maehr@unibas.ch>",
+	"author": "Moritz Mähr",
 	"url": "https://github.com/Stadt-Geschichte-Basel/sgb-data-validator/issues",
-	"license": "AGPL-3.0",
+	"license": "AGPL-3.0-only",
 	"scripts": {
 		"check": "prettier --check .",
 		"format": "prettier --write .",
