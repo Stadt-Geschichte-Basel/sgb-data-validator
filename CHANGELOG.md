@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/Stadt-Geschichte-Basel/sgb-data-validator/commits/main)
+## [1.0.0-rc.1] - 2026-12-12
 
 ### Bug Fixes
 
@@ -16,12 +16,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 2026-11-23 · Correct and archive 34 Data Story sources (#59)
 - 2026-11-24 · Put editorial remarks of Data Story records in brackets (#60)
 - 2026-11-24 · [**breaking**] Separate Data Story publication from rights verification (#61)
+- 2026-11-26 · Skip format and extent warnings for placeholder media (#66)
+- 2026-12-03 · Address the review of the creator and publisher edit builder (#80)
 
 ### Documentation
 
-- 2026-11-25 · Add a reproducible change history
-- 2026-11-25 · Name only confirmed tools in the live runs table
-- 2026-11-25 · Record the visibility run of 2026-11-25
+- 2026-11-25 · Add a reproducible change history (#63)
+- 2026-11-30 · Record the orphan item additions and two renumbered identifiers (#70)
+- 2026-12-03 · Record the three settled credits of 3 December (#81)
+- 2026-12-08 · Describe the restricted Zenodo archive of the editorial artifacts (#82)
 
 ### Features
 
@@ -29,6 +32,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 2026-11-19 · Fix issue #44 identifiers and strip subjects (#48)
 - 2026-11-19 · Archive Data Story sources for schulden (#44) (#49)
 - 2026-11-25 · Add a resource visibility step to fix_dsp_readiness (#62)
+- 2026-11-25 · Fail validate and download when the Omeka fetch is incomplete (#64)
+- 2026-11-30 · Rename Data Story identifiers to the ds-/m- scheme (#68)
+- 2026-12-02 · Require DOI links in isPartOf and apply the issue 69 follow-up edits (#72)
+- 2026-12-02 · Merge the legacy items of issue 69 into their twins (#73)
+- 2026-12-03 · Add the single frames of the Klingental GIF as media (#75)
+- 2026-12-03 · Normalize dcterms:extent and check dcterms:format of media (#76)
+- 2026-12-03 · Normalize creator and publisher of the SGB media (#79)
+
+### Miscellaneous Tasks
+
+- 2026-12-12 · Prepare the validator release candidate (#83)
 
 ### Other
 
