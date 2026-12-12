@@ -10,8 +10,8 @@ project:
     - LICENSE-AGPL.md
     - SECURITY.md
   resources:
-    - 'analysis/*.csv'
-    - 'analysis/validation_report.txt'
+    - 'reports/*.csv'
+    - 'reports/validation_report.txt'
 
 website:
   title: sgb-data-validator

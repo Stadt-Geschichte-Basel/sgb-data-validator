@@ -1,5 +1,7 @@
 # SGB Data Validator
 
+The project has ended active maintenance of this software. The source and documentation remain available for reference and reuse.
+
 Stadt.Geschichte.Basel (SGB) researches and documents Basel’s history. The team uses Omeka S to catalog book illustrations and reusable sources from the Data Stories. The public research data platform gives readers access to the sources behind the publications. [Project documentation](https://dokumentation.stadtgeschichtebasel.ch/) · [Research data platform](https://forschung.stadtgeschichtebasel.ch/)
 
 An Omeka item describes a source. Its media records describe the attached files, with fields for format, rights, and license. The validator checks required fields, duplicate identifiers, and allowed values such as historical periods. Its reports link to the records that need review. [SGB data model](https://dokumentation.stadtgeschichtebasel.ch/products/research-data/datamodel/)
@@ -54,4 +56,6 @@ Run `uv run --locked sgb --help` to see all commands.
 
 [Published reports](https://dokumentation.stadtgeschichtebasel.ch/sgb-data-validator/validation-reports.html) · [Transformation history](docs/transformations/README.md) · [Changelog](CHANGELOG.md) · [Recovery guide](docs/recovery.md) · [Tests](test/README.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff)
 
-Code uses the [AGPL-3.0 license](LICENSE-AGPL.md). Project data uses the [CC BY 4.0 license](LICENSE-CCBY.md).
+Code uses the [AGPL-3.0-only license](LICENSE-AGPL.md). Project data uses the [CC BY 4.0 license](LICENSE-CCBY.md) where indicated. Access to the editorial archive is restricted. [Editorial archive guide](docs/archive.md)
+
+The Euclid Circular B web fonts in the documentation theme use a separate license. [Swiss Typefaces](https://www.swisstypefaces.com/support/license/) · [SGB Theme archive](https://github.com/Stadt-Geschichte-Basel/sgb-theme/issues/16)

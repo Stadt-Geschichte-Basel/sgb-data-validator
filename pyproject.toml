@@ -1,6 +1,6 @@
 [project]
 name = "sgb-data-validator"
-version = "0.1.0"
+version = "1.0.0rc1"
 description = "A data validator for the Stadt-Geschichte-Basel project."
 readme = "README.md"
 requires-python = ">=3.11"

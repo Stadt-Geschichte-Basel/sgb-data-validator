@@ -181,27 +181,27 @@ For questions or issues with validation reports:
 
 ## Validation Output
 
-Below are the actual validation reports generated during the last site build by running:
+Below is the final validation report of the Omeka S item set. It is a static snapshot of the public records of 11 December 2026. The Omeka API keys have expired, so the site build no longer runs a live validation. The snapshot comes from the local snapshot `data/transformed_itemset_10780_20261211_095038_471525`. Command:
 
 ``` bash
-uv run --locked sgb validate --output validation_report.txt \
-  --check-uris --check-redirects \
-  --export-csv --csv-output analysis/
+uv run --locked sgb validate <snapshot directory> --public-only \
+  --output reports/validation_report.txt \
+  --export-csv --csv-output reports/
 ```
 
 ::: callout-note
-## Live Validation Data
+## Final Snapshot
 
-The reports shown below are **actual validation results** from the Stadt.Geschichte.Basel Omeka S instance, automatically generated during each site build. These reports reflect the current state of the data.
+The reports contain 0 errors and 889 warnings. The warnings concern missing optional fields and missing thumbnails.
 
-**Download live validation files:**
+**Download the snapshot files:**
 
--   [items_validation.csv](analysis/items_validation.csv) - Items with validation issues
--   [media_validation.csv](analysis/media_validation.csv) - Media with validation issues
--   [validation_summary.csv](analysis/validation_summary.csv) - Summary statistics
--   [validation_report.txt](analysis/validation_report.txt) - Text report with errors and warnings
+-   [items_validation.csv](reports/items_validation.csv) - Items with validation issues
+-   [media_validation.csv](reports/media_validation.csv) - Media with validation issues
+-   [validation_summary.csv](reports/validation_summary.csv) - Summary statistics
+-   [validation_report.txt](reports/validation_report.txt) - Text report with errors and warnings
 
-Sample/example files are also available in the repository at [`examples/sample_reports/`](https://github.com/Stadt-Geschichte-Basel/sgb-data-validator/tree/main/examples/sample_reports) for reference.
+Sample files are also available in the repository at [`examples/sample_reports/`](https://github.com/Stadt-Geschichte-Basel/sgb-data-validator/tree/main/examples/sample_reports) for reference.
 :::
 
 ```{python}
@@ -214,10 +214,10 @@ from IPython.display import Markdown
 from tabulate import tabulate
 
 # Define paths to validation files
-validation_report_path = Path("analysis/validation_report.txt")
-items_csv_path = Path("analysis/items_validation.csv")
-media_csv_path = Path("analysis/media_validation.csv")
-summary_csv_path = Path("analysis/validation_summary.csv")
+validation_report_path = Path("reports/validation_report.txt")
+items_csv_path = Path("reports/items_validation.csv")
+media_csv_path = Path("reports/media_validation.csv")
+summary_csv_path = Path("reports/validation_summary.csv")
 
 # Helper function to check if file exists and is not empty
 def file_exists_and_not_empty(path):

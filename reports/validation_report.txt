@@ -1,0 +1,910 @@
+================================================================================
+VALIDATION REPORT
+================================================================================
+Items validated: 1323
+Media validated: 1539
+Total errors: 0
+Total warnings: 889
+================================================================================
+
+
+WARNINGS (informational):
+  [Item 10891] Missing thumbnails (large, medium, small) or media
+  [Item 10891] No media/children found for this item
+  [Item 11066] Missing thumbnails (large, medium, small) or media
+  [Item 11066] No media/children found for this item
+  [Item 11181] Missing dcterms:isPartOf
+  [Item 11471] Missing thumbnails (large, medium, small) or media
+  [Item 11471] No media/children found for this item
+  [Item 11480] Missing thumbnails (large, medium, small) or media
+  [Item 11480] No media/children found for this item
+  [Item 11515] Missing thumbnails (large, medium, small) or media
+  [Item 11515] No media/children found for this item
+  [Item 11518] Missing thumbnails (large, medium, small) or media
+  [Item 11518] No media/children found for this item
+  [Item 11569] Missing thumbnails (large, medium, small) or media
+  [Item 11569] No media/children found for this item
+  [Item 11605] Missing thumbnails (large, medium, small) or media
+  [Item 11605] No media/children found for this item
+  [Item 11686] Missing thumbnails (large, medium, small) or media
+  [Item 11686] No media/children found for this item
+  [Item 11689] Missing thumbnails (large, medium, small) or media
+  [Item 11689] No media/children found for this item
+  [Item 11708] Missing thumbnails (large, medium, small) or media
+  [Item 11708] No media/children found for this item
+  [Item 11773] Missing thumbnails (large, medium, small) or media
+  [Item 11773] No media/children found for this item
+  [Item 11864] Missing thumbnails (large, medium, small) or media
+  [Item 11864] No media/children found for this item
+  [Item 11878] Missing thumbnails (large, medium, small) or media
+  [Item 11878] No media/children found for this item
+  [Item 11881] Missing thumbnails (large, medium, small) or media
+  [Item 11881] No media/children found for this item
+  [Item 11882] Missing thumbnails (large, medium, small) or media
+  [Item 11882] No media/children found for this item
+  [Item 11943] Missing thumbnails (large, medium, small) or media
+  [Item 11943] No media/children found for this item
+  [Item 11971] Missing thumbnails (large, medium, small) or media
+  [Item 11971] No media/children found for this item
+  [Item 11973] Missing thumbnails (large, medium, small) or media
+  [Item 11973] No media/children found for this item
+  [Item 11982] Missing thumbnails (large, medium, small) or media
+  [Item 11982] No media/children found for this item
+  [Item 11997] Missing thumbnails (large, medium, small) or media
+  [Item 11997] No media/children found for this item
+  [Item 12018] Missing thumbnails (large, medium, small) or media
+  [Item 12018] No media/children found for this item
+  [Item 12036] Missing thumbnails (large, medium, small) or media
+  [Item 12036] No media/children found for this item
+  [Item 12054] Missing thumbnails (large, medium, small) or media
+  [Item 12054] No media/children found for this item
+  [Item 12055] Missing thumbnails (large, medium, small) or media
+  [Item 12055] No media/children found for this item
+  [Item 12056] Missing thumbnails (large, medium, small) or media
+  [Item 12056] No media/children found for this item
+  [Item 12090] Missing thumbnails (large, medium, small) or media
+  [Item 12090] No media/children found for this item
+  [Item 12185] Missing thumbnails (large, medium, small) or media
+  [Item 12185] No media/children found for this item
+  [Item 12523] Missing dcterms:language
+  [Item 13204] Missing thumbnails (large, medium, small) or media
+  [Item 13204] No media/children found for this item
+  [Item 13269] Missing thumbnails (large, medium, small) or media
+  [Item 13269] No media/children found for this item
+  [Item 13280] Missing thumbnails (large, medium, small) or media
+  [Item 13280] No media/children found for this item
+  [Item 13296] Missing thumbnails (large, medium, small) or media
+  [Item 13296] No media/children found for this item
+  [Item 13297] Missing thumbnails (large, medium, small) or media
+  [Item 13297] No media/children found for this item
+  [Item 13363] Missing thumbnails (large, medium, small) or media
+  [Item 13363] No media/children found for this item
+  [Item 13372] Missing thumbnails (large, medium, small) or media
+  [Item 13372] No media/children found for this item
+  [Item 13453] Missing thumbnails (large, medium, small) or media
+  [Item 13453] No media/children found for this item
+  [Item 13479] Missing thumbnails (large, medium, small) or media
+  [Item 13479] No media/children found for this item
+  [Item 13728] Missing thumbnails (large, medium, small) or media
+  [Item 13728] No media/children found for this item
+  [Media 14285] Missing dcterms:publisher
+  [Media 10799] Missing dcterms:publisher
+  [Media 10880] Missing dcterms:source
+  [Media 10913] Missing dcterms:publisher
+  [Media 10913] Missing dcterms:extent
+  [Media 10913] Missing dcterms:source
+  [Media 11163] Missing dcterms:source
+  [Media 14287] Missing dcterms:publisher
+  [Media 14287] Missing dcterms:extent
+  [Media 14287] Missing dcterms:source
+  [Media 10889] Missing dcterms:creator
+  [Media 10914] Missing dcterms:extent
+  [Media 10915] Missing dcterms:extent
+  [Media 10916] Missing dcterms:publisher
+  [Media 10916] Missing dcterms:extent
+  [Media 10917] Missing dcterms:publisher
+  [Media 10917] Missing dcterms:extent
+  [Media 10894] Missing dcterms:creator
+  [Media 10898] dcterms:rights[0]: Literal field contains URL: CC BY-SA 4.0, Exemplar der Auktion SINCONA 57, Zürich, Mai 2019, Los 4149, www.s...
+  [Media 10906] Missing dcterms:creator
+  [Media 10919] Missing dcterms:creator
+  [Media 10925] Missing dcterms:creator
+  [Media 12116] Missing dcterms:extent
+  [Media 10932] Missing dcterms:creator
+  [Media 12434] Missing dcterms:extent
+  [Media 10939] Missing dcterms:source
+  [Media 12429] Missing dcterms:extent
+  [Media 10951] Missing dcterms:creator
+  [Media 10953] o:size: File is 2349 MB; DSP conversion may fail above 500 MB
+  [Media 10962] Missing dcterms:source
+  [Media 10972] Missing dcterms:creator
+  [Media 10972] Missing dcterms:source
+  [Media 11082] Missing dcterms:creator
+  [Media 11104] Missing dcterms:creator
+  [Media 12111] Missing dcterms:extent
+  [Media 11148] Missing dcterms:creator
+  [Media 11150] Missing dcterms:creator
+  [Media 12112] Missing dcterms:extent
+  [Media 11153] Missing dcterms:source
+  [Media 11155] Missing dcterms:source
+  [Media 11157] Missing dcterms:source
+  [Media 11159] Missing dcterms:creator
+  [Media 11159] Missing dcterms:source
+  [Media 13679] Missing dcterms:extent
+  [Media 13680] Missing dcterms:extent
+  [Media 11398] Missing dcterms:creator
+  [Media 11398] Missing dcterms:source
+  [Media 11400] Missing dcterms:creator
+  [Media 11402] Missing dcterms:creator
+  [Media 11407] Missing dcterms:creator
+  [Media 11409] Missing dcterms:source
+  [Media 11411] Missing dcterms:creator
+  [Media 11413] o:size: File is 879 MB; DSP conversion may fail above 500 MB
+  [Media 11417] Missing dcterms:creator
+  [Media 11419] Missing dcterms:source
+  [Media 11421] Missing dcterms:creator
+  [Media 11435] Missing dcterms:source
+  [Media 11486] Missing dcterms:extent
+  [Media 11487] Missing dcterms:extent
+  [Media 11821] Missing dcterms:extent
+  [Media 11453] Missing dcterms:source
+  [Media 11455] Missing dcterms:creator
+  [Media 11488] dcterms:source[0]: Literal field contains URL: Gronenborn, D., & Horejs, B. (2021). Expansion of farming in western Eurasia, 96...
+  [Media 11490] Missing dcterms:extent
+  [Media 11490] dcterms:source[0]: Literal field contains URL: Gronenborn, D., & Horejs, B. (2021). Expansion of farming in western Eurasia, 96...
+  [Media 11491] Missing dcterms:extent
+  [Media 11491] dcterms:source[0]: Literal field contains URL: Gronenborn, D., & Horejs, B. (2021). Expansion of farming in western Eurasia, 96...
+  [Media 11492] Missing dcterms:extent
+  [Media 11492] dcterms:source[0]: Literal field contains URL: Gronenborn, D., & Horejs, B. (2021). Expansion of farming in western Eurasia, 96...
+  [Media 11495] Missing dcterms:extent
+  [Media 11496] Missing dcterms:extent
+  [Media 11482] Missing dcterms:creator
+  [Media 11501] Missing dcterms:source
+  [Media 11511] Missing dcterms:creator
+  [Media 11811] Missing dcterms:extent
+  [Media 11812] Missing dcterms:extent
+  [Media 11813] Missing dcterms:extent
+  [Media 11539] Missing dcterms:source
+  [Media 11557] Missing dcterms:publisher
+  [Media 11595] Missing dcterms:source
+  [Media 11596] Missing dcterms:extent
+  [Media 11597] Missing dcterms:extent
+  [Media 11598] Missing dcterms:extent
+  [Media 11599] Missing dcterms:extent
+  [Media 11600] Missing dcterms:extent
+  [Media 11560] Missing dcterms:source
+  [Media 11563] Missing dcterms:source
+  [Media 11571] Missing dcterms:publisher
+  [Media 11571] Missing dcterms:source
+  [Media 11577] Missing dcterms:source
+  [Media 11579] Missing dcterms:source
+  [Media 11582] Missing dcterms:source
+  [Media 11583] Missing dcterms:source
+  [Media 11602] Missing dcterms:creator
+  [Media 11642] Missing dcterms:extent
+  [Media 11643] Missing dcterms:extent
+  [Media 11823] Missing dcterms:extent
+  [Media 11617] Missing dcterms:source
+  [Media 11619] Missing dcterms:source
+  [Media 11621] Missing dcterms:source
+  [Media 11625] Missing dcterms:creator
+  [Media 11646] Missing dcterms:extent
+  [Media 11646] Missing dcterms:source
+  [Media 11647] Missing dcterms:extent
+  [Media 11647] Missing dcterms:source
+  [Media 11648] Missing dcterms:extent
+  [Media 11648] Missing dcterms:source
+  [Media 12340] Missing dcterms:extent
+  [Media 12340] Missing dcterms:source
+  [Media 11652] Missing dcterms:extent
+  [Media 11653] Missing dcterms:extent
+  [Media 11632] Missing dcterms:creator
+  [Media 11632] Missing dcterms:source
+  [Media 11703] Missing dcterms:source
+  [Media 11738] Missing dcterms:extent
+  [Media 11739] Missing dcterms:extent
+  [Media 11740] Missing dcterms:extent
+  [Media 11740] Missing dcterms:source
+  [Media 11741] Missing dcterms:extent
+  [Media 11741] Missing dcterms:source
+  [Media 12336] dcterms:source[0]: Literal field contains URL: NASA, SRTM, 2013; Bundesamt für Landestopografie swisstopo; Andreas Kettner (GVA...
+  [Media 12337] dcterms:source[0]: Literal field contains URL: NASA, SRTM, 2013; Bundesamt für Landestopografie swisstopo; Andreas Kettner (GVA...
+  [Media 11824] Missing dcterms:extent
+  [Media 11824] Missing dcterms:source
+  [Media 11825] Missing dcterms:extent
+  [Media 11825] Missing dcterms:source
+  [Media 11826] Missing dcterms:extent
+  [Media 11826] Missing dcterms:source
+  [Media 11827] Missing dcterms:extent
+  [Media 11827] Missing dcterms:source
+  [Media 11712] o:size: File is 574 MB; DSP conversion may fail above 500 MB
+  [Media 11716] Missing dcterms:source
+  [Media 11720] Missing dcterms:source
+  [Media 11759] Missing dcterms:extent
+  [Media 11822] Missing dcterms:extent
+  [Media 11723] Missing dcterms:source
+  [Media 11727] Missing dcterms:creator
+  [Media 11727] Missing dcterms:source
+  [Media 11729] Missing dcterms:creator
+  [Media 11731] Missing dcterms:creator
+  [Media 11731] Missing dcterms:source
+  [Media 11749] Missing dcterms:creator
+  [Media 11749] Missing dcterms:publisher
+  [Media 11762] Missing dcterms:extent
+  [Media 11763] Missing dcterms:extent
+  [Media 11752] Missing dcterms:creator
+  [Media 11766] Missing dcterms:extent
+  [Media 11772] Missing dcterms:creator
+  [Media 11772] Missing dcterms:publisher
+  [Media 11816] Missing dcterms:extent
+  [Media 11817] Missing dcterms:extent
+  [Media 11776] Missing dcterms:source
+  [Media 11820] Missing dcterms:extent
+  [Media 11779] Missing dcterms:source
+  [Media 11781] Missing dcterms:creator
+  [Media 11783] Missing dcterms:creator
+  [Media 11787] Missing dcterms:creator
+  [Media 11789] Missing dcterms:creator
+  [Media 11793] Missing dcterms:source
+  [Media 11795] o:size: File is 511 MB; DSP conversion may fail above 500 MB
+  [Media 11801] Missing dcterms:source
+  [Media 11805] Missing dcterms:creator
+  [Media 11807] Missing dcterms:source
+  [Media 11835] Missing dcterms:extent
+  [Media 11835] Missing dcterms:source
+  [Media 11832] Missing dcterms:source
+  [Media 11843] Missing dcterms:source
+  [Media 11847] Missing dcterms:creator
+  [Media 11848] Missing dcterms:creator
+  [Media 11850] Missing dcterms:creator
+  [Media 11852] Missing dcterms:creator
+  [Media 11854] Missing dcterms:source
+  [Media 11900] Missing dcterms:extent
+  [Media 11901] Missing dcterms:extent
+  [Media 11861] Missing dcterms:creator
+  [Media 11861] o:size: File is 668 MB; DSP conversion may fail above 500 MB
+  [Media 11863] Missing dcterms:creator
+  [Media 11894] Missing dcterms:extent
+  [Media 11895] Missing dcterms:extent
+  [Media 11896] Missing dcterms:extent
+  [Media 11897] Missing dcterms:extent
+  [Media 11869] Missing dcterms:creator
+  [Media 11869] Missing dcterms:source
+  [Media 11889] Missing dcterms:extent
+  [Media 11872] Missing dcterms:publisher
+  [Media 11872] Missing dcterms:source
+  [Media 11874] Missing dcterms:publisher
+  [Media 11874] Missing dcterms:source
+  [Media 11876] Missing dcterms:creator
+  [Media 11876] Missing dcterms:publisher
+  [Media 12451] Missing dcterms:extent
+  [Media 11904] Missing dcterms:extent
+  [Media 11884] Missing dcterms:creator
+  [Media 11884] Missing dcterms:source
+  [Media 11886] Missing dcterms:source
+  [Media 11891] Missing dcterms:source
+  [Media 11915] Missing dcterms:creator
+  [Media 11917] Missing dcterms:creator
+  [Media 11919] Missing dcterms:creator
+  [Media 11921] Missing dcterms:creator
+  [Media 11923] Missing dcterms:creator
+  [Media 11924] Missing dcterms:creator
+  [Media 11926] Missing dcterms:creator
+  [Media 11926] Missing dcterms:source
+  [Media 11928] Missing dcterms:creator
+  [Media 11928] Missing dcterms:source
+  [Media 11930] Missing dcterms:creator
+  [Media 11931] Missing dcterms:creator
+  [Media 11933] Missing dcterms:creator
+  [Media 11934] Missing dcterms:creator
+  [Media 11936] Missing dcterms:creator
+  [Media 11937] Missing dcterms:creator
+  [Media 11939] Missing dcterms:creator
+  [Media 11940] Missing dcterms:creator
+  [Media 11942] Missing dcterms:creator
+  [Media 11945] Missing dcterms:creator
+  [Media 11947] Missing dcterms:creator
+  [Media 11947] Missing dcterms:publisher
+  [Media 12110] Missing dcterms:extent
+  [Media 11950] Missing dcterms:creator
+  [Media 11950] Missing dcterms:source
+  [Media 11952] Missing dcterms:creator
+  [Media 11954] Missing dcterms:source
+  [Media 11956] Missing dcterms:creator
+  [Media 11956] Missing dcterms:source
+  [Media 11958] Missing dcterms:source
+  [Media 11960] Missing dcterms:source
+  [Media 11962] Missing dcterms:creator
+  [Media 11964] Missing dcterms:creator
+  [Media 11964] Missing dcterms:publisher
+  [Media 11966] Missing dcterms:creator
+  [Media 11966] Missing dcterms:source
+  [Media 11968] Missing dcterms:creator
+  [Media 13124] Missing dcterms:extent
+  [Media 11979] Missing dcterms:source
+  [Media 11990] Missing dcterms:creator
+  [Media 11992] Missing dcterms:creator
+  [Media 11994] Missing dcterms:creator
+  [Media 11996] Missing dcterms:creator
+  [Media 12103] Missing dcterms:creator
+  [Media 12001] Missing dcterms:creator
+  [Media 12001] Missing dcterms:source
+  [Media 12007] Missing dcterms:creator
+  [Media 12007] Missing dcterms:source
+  [Media 12009] Missing dcterms:creator
+  [Media 12013] Missing dcterms:creator
+  [Media 12015] Missing dcterms:creator
+  [Media 12017] Missing dcterms:creator
+  [Media 12020] Missing dcterms:creator
+  [Media 12022] Missing dcterms:creator
+  [Media 12025] Missing dcterms:creator
+  [Media 12027] Missing dcterms:creator
+  [Media 12029] Missing dcterms:creator
+  [Media 12029] Missing dcterms:source
+  [Media 12031] Missing dcterms:creator
+  [Media 12031] Missing dcterms:source
+  [Media 12033] Missing dcterms:creator
+  [Media 12033] Missing dcterms:source
+  [Media 12035] Missing dcterms:creator
+  [Media 12039] Missing dcterms:creator
+  [Media 12041] Missing dcterms:creator
+  [Media 12041] Missing dcterms:source
+  [Media 12043] Missing dcterms:creator
+  [Media 12045] Missing dcterms:creator
+  [Media 12047] Missing dcterms:creator
+  [Media 12049] Missing dcterms:creator
+  [Media 12049] Missing dcterms:source
+  [Media 12051] Missing dcterms:creator
+  [Media 12053] Missing dcterms:creator
+  [Media 12058] Missing dcterms:creator
+  [Media 12058] Missing dcterms:source
+  [Media 12060] Missing dcterms:creator
+  [Media 12060] Missing dcterms:source
+  [Media 12062] Missing dcterms:creator
+  [Media 12062] Missing dcterms:source
+  [Media 12066] Missing dcterms:creator
+  [Media 12070] Missing dcterms:creator
+  [Media 13127] Missing dcterms:extent
+  [Media 13128] Missing dcterms:extent
+  [Media 12073] Missing dcterms:creator
+  [Media 12073] Missing dcterms:source
+  [Media 12075] Missing dcterms:creator
+  [Media 12077] Missing dcterms:creator
+  [Media 12079] Missing dcterms:creator
+  [Media 12080] Missing dcterms:creator
+  [Media 12082] Missing dcterms:creator
+  [Media 12085] Missing dcterms:creator
+  [Media 12087] Missing dcterms:creator
+  [Media 12089] Missing dcterms:creator
+  [Media 12089] Missing dcterms:source
+  [Media 12092] Missing dcterms:creator
+  [Media 12092] Missing dcterms:publisher
+  [Media 12120] Missing dcterms:creator
+  [Media 12120] o:size: File is 707 MB; DSP conversion may fail above 500 MB
+  [Media 12122] Missing dcterms:creator
+  [Media 12122] o:size: File is 590 MB; DSP conversion may fail above 500 MB
+  [Media 12131] Missing dcterms:creator
+  [Media 12137] Missing dcterms:creator
+  [Media 12143] Missing dcterms:creator
+  [Media 12151] Missing dcterms:creator
+  [Media 12157] Missing dcterms:creator
+  [Media 12159] Missing dcterms:creator
+  [Media 12161] Missing dcterms:creator
+  [Media 12165] Missing dcterms:creator
+  [Media 12167] Missing dcterms:creator
+  [Media 12169] Missing dcterms:creator
+  [Media 12169] o:size: File is 907 MB; DSP conversion may fail above 500 MB
+  [Media 12171] Missing dcterms:creator
+  [Media 12191] Missing dcterms:creator
+  [Media 12193] Missing dcterms:creator
+  [Media 12203] Missing dcterms:creator
+  [Media 12213] Missing dcterms:creator
+  [Media 12221] Missing dcterms:source
+  [Media 12227] Missing dcterms:creator
+  [Media 12229] Missing dcterms:creator
+  [Media 12229] o:size: File is 755 MB; DSP conversion may fail above 500 MB
+  [Media 12231] Missing dcterms:creator
+  [Media 12233] Missing dcterms:creator
+  [Media 12235] Missing dcterms:creator
+  [Media 12237] Missing dcterms:creator
+  [Media 12239] Missing dcterms:creator
+  [Media 12241] Missing dcterms:creator
+  [Media 12249] Missing dcterms:source
+  [Media 12253] Missing dcterms:creator
+  [Media 12255] Missing dcterms:creator
+  [Media 12259] Missing dcterms:creator
+  [Media 12261] Missing dcterms:creator
+  [Media 12265] Missing dcterms:creator
+  [Media 12269] Missing dcterms:creator
+  [Media 12273] Missing dcterms:creator
+  [Media 12285] Missing dcterms:creator
+  [Media 12287] Missing dcterms:creator
+  [Media 12289] Missing dcterms:creator
+  [Media 12301] Missing dcterms:creator
+  [Media 12303] Missing dcterms:creator
+  [Media 12351] Missing dcterms:creator
+  [Media 12355] o:size: File is 879 MB; DSP conversion may fail above 500 MB
+  [Media 12361] Missing dcterms:creator
+  [Media 12361] o:size: File is 1751 MB; DSP conversion may fail above 500 MB
+  [Media 12368] Missing dcterms:source
+  [Media 12459] Missing dcterms:creator
+  [Media 12384] Missing dcterms:creator
+  [Media 12384] o:size: File is 698 MB; DSP conversion may fail above 500 MB
+  [Media 12386] Missing dcterms:source
+  [Media 12388] Missing dcterms:creator
+  [Media 12390] Missing dcterms:creator
+  [Media 12394] Missing dcterms:creator
+  [Media 12452] Missing dcterms:creator
+  [Media 12404] Missing dcterms:creator
+  [Media 12406] Missing dcterms:creator
+  [Media 12408] Missing dcterms:creator
+  [Media 12410] Missing dcterms:creator
+  [Media 12410] Missing dcterms:source
+  [Media 12412] Missing dcterms:creator
+  [Media 12414] Missing dcterms:creator
+  [Media 12416] Missing dcterms:creator
+  [Media 12418] Missing dcterms:source
+  [Media 12420] Missing dcterms:creator
+  [Media 12423] Missing dcterms:creator
+  [Media 12424] Missing dcterms:creator
+  [Media 12425] Missing dcterms:creator
+  [Media 12426] Missing dcterms:creator
+  [Media 12422] Missing dcterms:creator
+  [Media 12428] Missing dcterms:creator
+  [Media 12433] Missing dcterms:creator
+  [Media 12433] o:size: File is 546 MB; DSP conversion may fail above 500 MB
+  [Media 12436] o:size: File is 635 MB; DSP conversion may fail above 500 MB
+  [Media 12447] Missing dcterms:creator
+  [Media 12454] Missing dcterms:creator
+  [Media 12458] Missing dcterms:creator
+  [Media 12465] Missing dcterms:creator
+  [Media 12466] Missing dcterms:creator
+  [Media 12468] Missing dcterms:creator
+  [Media 12468] dcterms:source[0]: Literal field contains URL: https://reflekt.ch/recherchen/wem-gehoert-basel/. Bearbeitung: Nico Görlich / Mo...
+  [Media 12469] Missing dcterms:creator
+  [Media 12469] dcterms:source[0]: Literal field contains URL: https://reflekt.ch/recherchen/wem-gehoert-basel/. Bearbeitung: Nico Görlich / Mo...
+  [Media 12496] Missing dcterms:publisher
+  [Media 12496] Missing dcterms:extent
+  [Media 12496] dcterms:source[0]: Literal field contains URL: https://reflekt.ch/recherchen/wem-gehoert-basel/. Bearbeitung: Nico Görlich / Mo...
+  [Media 12475] Missing dcterms:creator
+  [Media 12489] Missing dcterms:extent
+  [Media 12491] Missing dcterms:creator
+  [Media 12491] o:size: File is 559 MB; DSP conversion may fail above 500 MB
+  [Media 12493] Missing dcterms:creator
+  [Media 12500] Missing dcterms:extent
+  [Media 12506] Missing dcterms:creator
+  [Media 12508] Missing dcterms:creator
+  [Media 12512] dcterms:source[0]: Literal field contains URL: StABS, Klosterarchiv Klingental GG 4; https://srtm.csi.cgiar.org/; Wasserflächen...
+  [Media 12513] dcterms:source[0]: Literal field contains URL: Quelle: StABS, Klosterarchiv Klingental GG 4; https://srtm.csi.cgiar.org/; Wasse...
+  [Media 13131] Missing dcterms:extent
+  [Media 12515] Missing dcterms:creator
+  [Media 12515] o:size: File is 500 MB; DSP conversion may fail above 500 MB
+  [Media 12524] Missing dcterms:creator
+  [Media 12530] Missing dcterms:creator
+  [Media 12532] Missing dcterms:creator
+  [Media 12534] Missing dcterms:publisher
+  [Media 12537] Missing dcterms:publisher
+  [Media 12539] Missing dcterms:creator
+  [Media 12541] Missing dcterms:publisher
+  [Media 12545] Missing dcterms:publisher
+  [Media 12547] Missing dcterms:creator
+  [Media 12553] Missing dcterms:creator
+  [Media 12607] Missing dcterms:publisher
+  [Media 12683] Missing dcterms:extent
+  [Media 12688] Missing dcterms:extent
+  [Media 12692] Missing dcterms:extent
+  [Media 12696] Missing dcterms:extent
+  [Media 12700] Missing dcterms:extent
+  [Media 12704] Missing dcterms:extent
+  [Media 12708] Missing dcterms:extent
+  [Media 12712] Missing dcterms:extent
+  [Media 12716] Missing dcterms:extent
+  [Media 12720] Missing dcterms:extent
+  [Media 12855] Missing dcterms:extent
+  [Media 12728] Missing dcterms:extent
+  [Media 12732] Missing dcterms:extent
+  [Media 12735] Missing dcterms:extent
+  [Media 12742] Missing dcterms:extent
+  [Media 12746] Missing dcterms:extent
+  [Media 12750] Missing dcterms:extent
+  [Media 12754] Missing dcterms:extent
+  [Media 12757] Missing dcterms:extent
+  [Media 12760] Missing dcterms:extent
+  [Media 12763] Missing dcterms:extent
+  [Media 12767] Missing dcterms:extent
+  [Media 12771] Missing dcterms:extent
+  [Media 12775] Missing dcterms:extent
+  [Media 12779] Missing dcterms:extent
+  [Media 12783] Missing dcterms:extent
+  [Media 12787] Missing dcterms:extent
+  [Media 12793] Missing dcterms:extent
+  [Media 12798] Missing dcterms:extent
+  [Media 12802] Missing dcterms:extent
+  [Media 12806] Missing dcterms:extent
+  [Media 12810] Missing dcterms:extent
+  [Media 12816] Missing dcterms:extent
+  [Media 12818] dcterms:source[0]: Literal field contains URL: Genossenschaft Stadion St. Jakob-Park (Hg.): Kraft der Visionen: die Genossensch...
+  [Media 12819] dcterms:source[0]: Literal field contains URL: Genossenschaft Stadion St. Jakob-Park (Hg.): Kraft der Visionen: die Genossensch...
+  [Media 12820] Missing dcterms:extent
+  [Media 12820] dcterms:source[0]: Literal field contains URL: Genossenschaft Stadion St. Jakob-Park (Hg.): Kraft der Visionen: die Genossensch...
+  [Media 12825] Missing dcterms:extent
+  [Media 12829] Missing dcterms:extent
+  [Media 12834] Missing dcterms:extent
+  [Media 12835] Missing dcterms:extent
+  [Media 12842] Missing dcterms:source
+  [Media 12844] Missing dcterms:extent
+  [Media 12848] Missing dcterms:extent
+  [Media 12851] Missing dcterms:extent
+  [Media 12854] Missing dcterms:extent
+  [Media 13787] dcterms:description[0]: Literal field contains URL: Schuldbeziehungen und Schuldennetzwerke in der Stadt Basel im 15. Jahrhundert.
+
+...
+  [Media 13855] dcterms:description[0]: Literal field contains URL: Seidene Beziehungen: Basel und das Osmanische Reich im 19. Jahrhundert.
+
+PDF-Fas...
+  [Media 13854] dcterms:description[0]: Literal field contains URL: Klöster, Pfarrkirchen und weitere kirchliche Institutionen waren wichtige Akteur...
+  [Media 13856] dcterms:description[0]: Literal field contains URL: Produktion, Handel und Konsum von Tabak in Basel.
+
+PDF-Fassung der Data Story, a...
+  [Media 14039] dcterms:description[0]: Literal field contains URL: Das Basler Konzil stellt in der Beschäftigung des Christentums mit dem Koran ein...
+  [Media 13857] dcterms:description[0]: Literal field contains URL: Die spätantike Gräbergruppe ‹Basel-Waisenhaus›.
+
+PDF-Fassung der Data Story, arc...
+  [Media 13858] dcterms:description[0]: Literal field contains URL: Wie Basel-Stadt in den 1960er Jahren das Einwohnermeldewesen digitalisierte.
+
+PD...
+  [Media 12878] o:size: File is 678 MB; DSP conversion may fail above 500 MB
+  [Media 12883] o:size: File is 730 MB; DSP conversion may fail above 500 MB
+  [Media 12886] Missing dcterms:creator
+  [Media 12890] o:size: File is 608 MB; DSP conversion may fail above 500 MB
+  [Media 12892] o:size: File is 732 MB; DSP conversion may fail above 500 MB
+  [Media 12894] o:size: File is 681 MB; DSP conversion may fail above 500 MB
+  [Media 12900] Missing dcterms:creator
+  [Media 12900] o:size: File is 755 MB; DSP conversion may fail above 500 MB
+  [Media 12904] Missing dcterms:creator
+  [Media 12904] o:size: File is 552 MB; DSP conversion may fail above 500 MB
+  [Media 12912] Missing dcterms:creator
+  [Media 12916] o:size: File is 705 MB; DSP conversion may fail above 500 MB
+  [Media 12918] o:size: File is 711 MB; DSP conversion may fail above 500 MB
+  [Media 12929] Missing dcterms:creator
+  [Media 12931] Missing dcterms:creator
+  [Media 12931] o:size: File is 743 MB; DSP conversion may fail above 500 MB
+  [Media 12935] Missing dcterms:creator
+  [Media 12937] o:size: File is 788 MB; DSP conversion may fail above 500 MB
+  [Media 12939] Missing dcterms:publisher
+  [Media 13199] Missing dcterms:extent
+  [Media 12960] Missing dcterms:creator
+  [Media 12966] Missing dcterms:creator
+  [Media 12969] Missing dcterms:creator
+  [Media 12971] Missing dcterms:creator
+  [Media 12971] o:size: File is 731 MB; DSP conversion may fail above 500 MB
+  [Media 12977] Missing dcterms:creator
+  [Media 12979] Missing dcterms:creator
+  [Media 12985] Missing dcterms:creator
+  [Media 12989] Missing dcterms:creator
+  [Media 12989] Missing dcterms:publisher
+  [Media 12991] Missing dcterms:creator
+  [Media 12997] Missing dcterms:creator
+  [Media 13001] Missing dcterms:creator
+  [Media 13005] Missing dcterms:creator
+  [Media 13007] Missing dcterms:creator
+  [Media 13009] Missing dcterms:creator
+  [Media 13009] o:size: File is 598 MB; DSP conversion may fail above 500 MB
+  [Media 13011] Missing dcterms:creator
+  [Media 13014] Missing dcterms:creator
+  [Media 13017] Missing dcterms:creator
+  [Media 13021] Missing dcterms:creator
+  [Media 13025] Missing dcterms:creator
+  [Media 13032] Missing dcterms:extent
+  [Media 13033] Missing dcterms:extent
+  [Media 13037] Missing dcterms:extent
+  [Media 13038] Missing dcterms:extent
+  [Media 13044] Missing dcterms:creator
+  [Media 13050] Missing dcterms:creator
+  [Media 13050] o:size: File is 4167 MB; DSP conversion may fail above 500 MB
+  [Media 13056] Missing dcterms:creator
+  [Media 13056] o:size: File is 722 MB; DSP conversion may fail above 500 MB
+  [Media 13058] Missing dcterms:creator
+  [Media 13064] Missing dcterms:creator
+  [Media 13066] Missing dcterms:creator
+  [Media 13069] Missing dcterms:creator
+  [Media 13071] Missing dcterms:creator
+  [Media 13073] Missing dcterms:creator
+  [Media 13075] Missing dcterms:creator
+  [Media 13077] Missing dcterms:creator
+  [Media 13079] Missing dcterms:creator
+  [Media 13081] Missing dcterms:creator
+  [Media 13083] Missing dcterms:creator
+  [Media 13087] Missing dcterms:creator
+  [Media 13089] o:size: File is 784 MB; DSP conversion may fail above 500 MB
+  [Media 13091] o:size: File is 607 MB; DSP conversion may fail above 500 MB
+  [Media 13097] dcterms:source[0]: Literal field contains URL: Quelle: https://www.naturalearthdata.com/downloads/110m-physical-vectors/; SWA, ...
+  [Media 13098] dcterms:source[0]: Literal field contains URL: Quelle: https://www.naturalearthdata.com/downloads/110m-physical-vectors/; SWA, ...
+  [Media 13197] Missing dcterms:extent
+  [Media 13197] dcterms:source[0]: Literal field contains URL: https://www.naturalearthdata.com/downloads/110m-physical-vectors/; SWA, HS 260 W...
+  [Media 13198] Missing dcterms:extent
+  [Media 13198] dcterms:source[0]: Literal field contains URL: https://www.naturalearthdata.com/downloads/110m-physical-vectors/; SWA, HS 260 W...
+  [Media 13100] o:size: File is 759 MB; DSP conversion may fail above 500 MB
+  [Media 13104] Missing dcterms:creator
+  [Media 13105] Missing dcterms:creator
+  [Media 13106] Missing dcterms:creator
+  [Media 13114] Missing dcterms:creator
+  [Media 13134] Missing dcterms:extent
+  [Media 13138] dcterms:source[0]: Literal field contains URL: Basler Nachrichten, 17.03.1959; https://opendata.swiss/de/perma/e492e53f-0788-48...
+  [Media 13139] Missing dcterms:extent
+  [Media 13139] dcterms:source[0]: Literal field contains URL: Basler Nachrichten, 17.03.1959; https://opendata.swiss/de/perma/e492e53f-0788-48...
+  [Media 13147] Missing dcterms:creator
+  [Media 13149] Missing dcterms:creator
+  [Media 13149] o:size: File is 730 MB; DSP conversion may fail above 500 MB
+  [Media 13153] Missing dcterms:creator
+  [Media 13155] Missing dcterms:creator
+  [Media 13159] Missing dcterms:creator
+  [Media 13159] o:size: File is 810 MB; DSP conversion may fail above 500 MB
+  [Media 13167] o:size: File is 593 MB; DSP conversion may fail above 500 MB
+  [Media 13169] Missing dcterms:creator
+  [Media 13169] o:size: File is 653 MB; DSP conversion may fail above 500 MB
+  [Media 13171] Missing dcterms:creator
+  [Media 13178] Missing dcterms:extent
+  [Media 13182] Missing dcterms:extent
+  [Media 13186] Missing dcterms:extent
+  [Media 13187] Missing dcterms:extent
+  [Media 13191] Missing dcterms:extent
+  [Media 13192] Missing dcterms:extent
+  [Media 13193] Missing dcterms:extent
+  [Media 13194] Missing dcterms:extent
+  [Media 13195] Missing dcterms:extent
+  [Media 13201] Missing dcterms:extent
+  [Media 13209] Missing dcterms:creator
+  [Media 13209] Missing dcterms:source
+  [Media 13222] Missing dcterms:creator
+  [Media 13222] Missing dcterms:source
+  [Media 13224] Missing dcterms:creator
+  [Media 13224] Missing dcterms:source
+  [Media 13230] Missing dcterms:creator
+  [Media 13230] Missing dcterms:source
+  [Media 13232] Missing dcterms:creator
+  [Media 13234] Missing dcterms:creator
+  [Media 13234] Missing dcterms:source
+  [Media 13239] Missing dcterms:source
+  [Media 13249] Missing dcterms:source
+  [Media 13253] Missing dcterms:source
+  [Media 13258] Missing dcterms:creator
+  [Media 13260] Missing dcterms:creator
+  [Media 13262] Missing dcterms:creator
+  [Media 13264] Missing dcterms:creator
+  [Media 13266] Missing dcterms:creator
+  [Media 13273] Missing dcterms:creator
+  [Media 13275] Missing dcterms:creator
+  [Media 13277] Missing dcterms:creator
+  [Media 13279] Missing dcterms:creator
+  [Media 13282] Missing dcterms:creator
+  [Media 13287] Missing dcterms:creator
+  [Media 13295] Missing dcterms:creator
+  [Media 13305] Missing dcterms:creator
+  [Media 13307] Missing dcterms:creator
+  [Media 13309] Missing dcterms:creator
+  [Media 13311] Missing dcterms:creator
+  [Media 13313] Missing dcterms:creator
+  [Media 13315] Missing dcterms:creator
+  [Media 13317] Missing dcterms:creator
+  [Media 13319] Missing dcterms:creator
+  [Media 13321] Missing dcterms:creator
+  [Media 13323] Missing dcterms:creator
+  [Media 13325] Missing dcterms:creator
+  [Media 13327] Missing dcterms:creator
+  [Media 13334] Missing dcterms:creator
+  [Media 13337] Missing dcterms:creator
+  [Media 13339] Missing dcterms:creator
+  [Media 13343] Missing dcterms:creator
+  [Media 13351] Missing dcterms:creator
+  [Media 13353] Missing dcterms:source
+  [Media 13357] Missing dcterms:creator
+  [Media 13360] Missing dcterms:creator
+  [Media 13362] Missing dcterms:creator
+  [Media 13365] Missing dcterms:creator
+  [Media 13369] Missing dcterms:creator
+  [Media 13376] Missing dcterms:creator
+  [Media 13383] Missing dcterms:creator
+  [Media 13385] Missing dcterms:creator
+  [Media 13387] Missing dcterms:creator
+  [Media 13391] Missing dcterms:creator
+  [Media 13393] Missing dcterms:creator
+  [Media 13399] Missing dcterms:creator
+  [Media 13405] Missing dcterms:creator
+  [Media 13406] Missing dcterms:creator
+  [Media 13408] Missing dcterms:creator
+  [Media 13438] Missing dcterms:creator
+  [Media 13448] Missing dcterms:creator
+  [Media 13448] o:size: File is 2129 MB; DSP conversion may fail above 500 MB
+  [Media 13458] Missing dcterms:creator
+  [Media 13470] Missing dcterms:creator
+  [Media 13474] Missing dcterms:source
+  [Media 13476] Missing dcterms:creator
+  [Media 13476] Missing dcterms:publisher
+  [Media 13481] Missing dcterms:creator
+  [Media 13483] Missing dcterms:creator
+  [Media 13485] Missing dcterms:creator
+  [Media 13485] Missing dcterms:publisher
+  [Media 13485] Missing dcterms:source
+  [Media 13487] Missing dcterms:creator
+  [Media 13494] o:size: File is 614 MB; DSP conversion may fail above 500 MB
+  [Media 13495] Missing dcterms:creator
+  [Media 13495] o:size: File is 974 MB; DSP conversion may fail above 500 MB
+  [Media 13503] Missing dcterms:creator
+  [Media 13515] Missing dcterms:source
+  [Media 13533] Missing dcterms:creator
+  [Media 13534] Missing dcterms:creator
+  [Media 13542] Missing dcterms:creator
+  [Media 13546] Missing dcterms:creator
+  [Media 13558] Missing dcterms:creator
+  [Media 13592] Missing dcterms:creator
+  [Media 13606] Missing dcterms:creator
+  [Media 13610] Missing dcterms:creator
+  [Media 13612] Missing dcterms:creator
+  [Media 13618] Missing dcterms:creator
+  [Media 13624] Missing dcterms:creator
+  [Media 13628] Missing dcterms:creator
+  [Media 13629] Missing dcterms:creator
+  [Media 13639] Missing dcterms:source
+  [Media 13654] Missing dcterms:creator
+  [Media 13660] Missing dcterms:creator
+  [Media 13664] o:size: File is 585 MB; DSP conversion may fail above 500 MB
+  [Media 13668] Missing dcterms:source
+  [Media 13674] Missing dcterms:source
+  [Media 13683] Missing dcterms:source
+  [Media 13687] Missing dcterms:creator
+  [Media 13698] Missing dcterms:source
+  [Media 13697] Missing dcterms:creator
+  [Media 13697] Missing dcterms:source
+  [Media 13702] Missing dcterms:creator
+  [Media 13705] Missing dcterms:creator
+  [Media 13705] Missing dcterms:source
+  [Media 13709] Missing dcterms:source
+  [Media 13717] Missing dcterms:creator
+  [Media 13731] Missing dcterms:creator
+  [Media 13735] Missing dcterms:publisher
+  [Media 13737] Missing dcterms:creator
+  [Media 13739] Missing dcterms:publisher
+  [Media 13741] Missing dcterms:creator
+  [Media 13743] Missing dcterms:creator
+  [Media 13753] Missing dcterms:publisher
+  [Media 13757] Missing dcterms:publisher
+  [Media 13761] Missing dcterms:creator
+  [Media 13763] Missing dcterms:creator
+  [Media 13763] dcterms:source[0]: Literal field contains URL: Schweizerisches Sozialarchiv, F Pb-0006-066; https://www.anyway-basel.ch
+  [Media 13765] Missing dcterms:creator
+  [Media 13767] Missing dcterms:creator
+  [Media 14213] Missing dcterms:publisher
+  [Media 13778] Missing dcterms:extent
+  [Media 13780] Missing dcterms:extent
+  [Media 13782] Missing dcterms:source
+  [Media 13784] Missing dcterms:extent
+  [Media 13786] Missing dcterms:extent
+  [Media 13789] Missing dcterms:extent
+  [Media 13791] Missing dcterms:extent
+  [Media 13793] Missing dcterms:extent
+  [Media 13795] Missing dcterms:extent
+  [Media 13797] Missing dcterms:extent
+  [Media 13799] Missing dcterms:extent
+  [Media 13801] Missing dcterms:extent
+  [Media 13803] Missing dcterms:extent
+  [Media 13805] Missing dcterms:extent
+  [Media 13807] Missing dcterms:extent
+  [Media 13809] Missing dcterms:extent
+  [Media 13811] Missing dcterms:extent
+  [Media 13813] Missing dcterms:extent
+  [Media 13815] Missing dcterms:extent
+  [Media 13817] Missing dcterms:source
+  [Media 13819] Missing dcterms:source
+  [Media 13821] Missing dcterms:source
+  [Media 13823] Missing dcterms:source
+  [Media 13825] Missing dcterms:source
+  [Media 14036] Missing dcterms:source
+  [Media 14038] Missing dcterms:publisher
+  [Media 14038] Missing dcterms:source
+  [Media 14097] Missing dcterms:publisher
+  [Media 14097] Missing dcterms:source
+  [Media 14099] Missing dcterms:publisher
+  [Media 14099] Missing dcterms:source
+  [Media 14101] Missing dcterms:source
+  [Media 14103] Missing dcterms:publisher
+  [Media 14290] Missing dcterms:source
+  [Media 14291] Missing dcterms:source
+  [Media 14292] Missing dcterms:source
+  [Media 14112] Missing dcterms:source
+  [Media 14114] Missing dcterms:publisher
+  [Media 14114] Missing dcterms:source
+  [Media 14116] Missing dcterms:publisher
+  [Media 14116] Missing dcterms:source
+  [Media 14118] Missing dcterms:publisher
+  [Media 14118] Missing dcterms:source
+  [Media 14122] Missing dcterms:creator
+  [Media 14128] Missing dcterms:publisher
+  [Media 14130] Missing dcterms:publisher
+  [Media 14140] Missing dcterms:creator
+  [Media 14144] Missing dcterms:creator
+  [Media 14146] Missing dcterms:publisher
+  [Media 14148] Missing dcterms:publisher
+  [Media 14150] Missing dcterms:publisher
+  [Media 14152] Missing dcterms:publisher
+  [Media 14154] Missing dcterms:publisher
+  [Media 14156] Missing dcterms:creator
+  [Media 14156] Missing dcterms:publisher
+  [Media 14162] Missing dcterms:creator
+  [Media 14166] Missing dcterms:creator
+  [Media 14166] dcterms:source[0]: Literal field contains URL: https://www.festzeit.ch
+  [Media 14170] Missing dcterms:publisher
+  [Media 14172] Missing dcterms:creator
+  [Media 14172] Missing dcterms:publisher
+  [Media 14174] Missing dcterms:creator
+  [Media 14176] Missing dcterms:creator
+  [Media 14176] Missing dcterms:publisher
+  [Media 14178] Missing dcterms:creator
+  [Media 14178] Missing dcterms:publisher
+  [Media 14188] Missing dcterms:creator
+  [Media 14190] Missing dcterms:creator
+  [Media 14192] Missing dcterms:creator
+  [Media 14194] Missing dcterms:creator
+  [Media 14196] Missing dcterms:creator
+  [Media 14198] Missing dcterms:creator
+  [Media 14200] Missing dcterms:creator
+  [Media 14202] Missing dcterms:creator
+  [Media 14204] Missing dcterms:creator
+  [Media 14206] Missing dcterms:creator
+  [Media 14208] Missing dcterms:creator
+  [Media 14210] Missing dcterms:creator
+  [Media 14212] Missing dcterms:creator
+  [Media 14216] Missing dcterms:publisher
+  [Media 14216] Missing dcterms:source
+  [Media 14218] Missing dcterms:publisher
+  [Media 14218] Missing dcterms:source
+  [Media 14224] Missing dcterms:source
+  [Media 14226] Missing dcterms:publisher
+  [Media 14226] Missing dcterms:source
+  [Media 14228] Missing dcterms:source
+  [Media 14230] Missing dcterms:publisher
+  [Media 14230] Missing dcterms:source
+  [Media 14232] Missing dcterms:publisher
+  [Media 14232] Missing dcterms:source
+  [Media 14236] Missing dcterms:source
+  [Media 14238] Missing dcterms:publisher
+  [Media 14238] Missing dcterms:source
+  [Media 14242] Missing dcterms:publisher
+  [Media 14242] Missing dcterms:source
+  [Media 14244] Missing dcterms:publisher
+  [Media 14244] Missing dcterms:source
+  [Media 14246] Missing dcterms:publisher
+  [Media 14246] Missing dcterms:source
+  [Media 14248] Missing dcterms:publisher
+  [Media 14248] Missing dcterms:source
+  [Media 14250] Missing dcterms:source
+  [Media 14252] Missing dcterms:publisher
+  [Media 14252] Missing dcterms:source
+  [Media 14254] Missing dcterms:publisher
+  [Media 14254] Missing dcterms:source
+  [Media 14256] Missing dcterms:publisher
+  [Media 14256] Missing dcterms:source
+  [Media 14258] Missing dcterms:publisher
+  [Media 14258] Missing dcterms:source
+  [Media 14262] Missing dcterms:publisher
+  [Media 14262] Missing dcterms:source
+  [Media 14264] Missing dcterms:publisher
+  [Media 14264] Missing dcterms:source
+  [Media 14266] Missing dcterms:publisher
+  [Media 14266] Missing dcterms:source
+  [Media 14268] Missing dcterms:publisher
+  [Media 14268] Missing dcterms:source
+  [Media 14270] Missing dcterms:publisher
+  [Media 14270] Missing dcterms:source
+  [Media 14272] Missing dcterms:publisher
+  [Media 14272] Missing dcterms:source
+  [Media 14274] Missing dcterms:publisher
+  [Media 14274] Missing dcterms:source
+  [Media 14276] Missing dcterms:publisher
+  [Media 14276] Missing dcterms:source
+  [Media 14278] Missing dcterms:publisher
+  [Media 14278] Missing dcterms:source
+  [Media 14281] Missing dcterms:publisher
+  [Media 14281] Missing dcterms:source
+  [Media 14283] Missing dcterms:publisher
+  [Media 14283] Missing dcterms:source

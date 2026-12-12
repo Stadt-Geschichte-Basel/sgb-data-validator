@@ -83,19 +83,6 @@ jobs:
         run: |
           uv sync --locked --group docs
 
-      - name: Run validation and generate reports
-        env:
-          OMEKA_URL: ${{ secrets.OMEKA_URL }}
-          ITEM_SET_ID: ${{ secrets.ITEM_SET_ID }}
-        run: |
-          mkdir -p analysis
-          uv run --locked sgb validate \
-            --public-only \
-            --output analysis/validation_report.txt \
-            --export-csv \
-            --csv-output analysis/
-        continue-on-error: true
-
       - name: Render Quarto Project
         uses: quarto-dev/quarto-actions/render@v2
         env:

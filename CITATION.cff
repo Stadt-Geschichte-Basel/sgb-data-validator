@@ -1,12 +1,24 @@
 cff-version: 1.2.0
 message: 'If you use this software, please cite it as below.'
+type: software
+title: 'SGB Data Validator'
+abstract: >-
+  The SGB Data Validator checks Omeka S metadata for Stadt.Geschichte.Basel.
+  It reports errors and provides commands to download, edit, and recover records.
+  The code uses AGPL-3.0-only. Project data uses CC BY 4.0 where indicated.
+  The Euclid Circular B web fonts use a separate license from Swiss Typefaces.
 authors:
   - family-names: 'Mähr'
     given-names: 'Moritz'
     orcid: 'https://orcid.org/0000-0002-1367-1618'
     affiliation: 'University of Basel'
-    email: 'moritz.maehr@unibas.ch'
-title: 'sgb-data-validator'
-version: 0.1.0
-date-released: 2025-09-30
-url: 'https://github.com/Stadt-Geschichte-Basel/sgb-data-validator'
+keywords:
+  - Stadt.Geschichte.Basel
+  - Basel
+  - Omeka S
+  - metadata validation
+  - research data
+license: AGPL-3.0-only
+version: '1.0.0-rc.1'
+url: 'https://dokumentation.stadtgeschichtebasel.ch/products/coding/sgb-data-validator/'
+repository-code: 'https://github.com/Stadt-Geschichte-Basel/sgb-data-validator'
