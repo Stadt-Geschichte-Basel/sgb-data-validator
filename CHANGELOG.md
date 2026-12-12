@@ -7,12 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/Stadt-Geschichte-Basel/sgb-data-validator/commits/main)
 
-## 1.0.0-rc.1
-
-- Prepare the software for long-term preservation.
-- Update the citation metadata and document the end of active maintenance.
-- Update the development dependency `cross-spawn` to 7.1.2.
-
 ### Bug Fixes
 
 - 2026-11-04 · Retry and verify truncated item-set fetches (#46)
