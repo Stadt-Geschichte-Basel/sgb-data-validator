@@ -19,6 +19,11 @@ keywords:
   - metadata validation
   - research data
 license: AGPL-3.0-only
-version: '1.0.0-rc.1'
+version: '1.0.0'
+date-released: '2026-12-12'
+identifiers:
+  - type: doi
+    value: '10.5281/zenodo.25120322'
+    description: 'Concept DOI. It resolves to the latest version of the software.'
 url: 'https://dokumentation.stadtgeschichtebasel.ch/products/coding/sgb-data-validator/'
 repository-code: 'https://github.com/Stadt-Geschichte-Basel/sgb-data-validator'
