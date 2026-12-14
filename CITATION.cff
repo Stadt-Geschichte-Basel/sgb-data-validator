@@ -20,7 +20,7 @@ keywords:
   - research data
 license: AGPL-3.0-only
 version: '1.0.0'
-date-released: '2026-12-12'
+date-released: '2026-12-14'
 identifiers:
   - type: doi
     value: '10.5281/zenodo.25120322'
