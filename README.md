@@ -9,7 +9,7 @@
 
 SGB Data Validator checks Omeka S metadata for Stadt.Geschichte.Basel and helps to edit and recover records.
 
-The project closes on 31 December 2026. This repository is a read-only archive. After that date there is no maintenance or support.
+The project closed on 31 December 2026. This repository is a read-only archive. After that date there is no maintenance or support.
 
 - The final release is v1.0.0. Its Concept DOI is [10.5281/zenodo.25120322](https://doi.org/10.5281/zenodo.25120322). Later documentation commits on `main` do not change the release.
 - Get the software from the GitHub release or the Zenodo DOI. You can fork it under the licenses below.
