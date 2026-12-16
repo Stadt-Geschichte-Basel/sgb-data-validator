@@ -5,7 +5,20 @@
 [![DOI](https://zenodo.org/badge/1067376900.svg)](https://doi.org/10.5281/zenodo.25120322)
 [![Software Heritage](https://archive.softwareheritage.org/badge/origin/https://github.com/Stadt-Geschichte-Basel/sgb-data-validator/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/Stadt-Geschichte-Basel/sgb-data-validator)
 
-The project has ended active maintenance of this software. The source and documentation remain available for reference and reuse.
+## Archive and reuse
+
+SGB Data Validator checks Omeka S metadata for Stadt.Geschichte.Basel and helps to edit and recover records.
+
+The project closes on 31 December 2026. This repository is a read-only archive. After that date there is no maintenance or support.
+
+- The final release is v1.0.0. Its Concept DOI is [10.5281/zenodo.25120322](https://doi.org/10.5281/zenodo.25120322). Later documentation commits on `main` do not change the release.
+- Get the software from the GitHub release or the Zenodo DOI. You can fork it under the licenses below.
+- Cite the software with [CITATION.cff](CITATION.cff).
+- Install and usage instructions are in [Get started](#get-started) below.
+- The software needs Python, `uv`, and an Omeka S instance with its API. Other dependencies are in `pyproject.toml` and `uv.lock`. Test it with your own Omeka version before you rely on it.
+- This repository does not contain the protected working files. They are a separate restricted Zenodo deposit (Concept DOI [10.5281/zenodo.24838133](https://doi.org/10.5281/zenodo.24838133)). See the [editorial archive guide](docs/archive.md).
+- Accessibility: see the [accessibility statement](https://github.com/Stadt-Geschichte-Basel/.github/blob/main/ACCESSIBILITY.md).
+- Contact: info@stadtgeschichtebasel.ch. The address is expected to work until the end of 2031. A response is not guaranteed.
 
 Stadt.Geschichte.Basel (SGB) researches and documents Basel’s history. The team uses Omeka S to catalog book illustrations and reusable sources from the Data Stories. The public research data platform gives readers access to the sources behind the publications. [Project documentation](https://dokumentation.stadtgeschichtebasel.ch/) · [Research data platform](https://forschung.stadtgeschichtebasel.ch/)
 
@@ -49,6 +62,8 @@ uv run --locked sgb update RAW_DIR EDITED_DIR
 ```
 
 Replace `RAW_DIR` with the directory that `download` prints. Replace `EDITED_DIR` with the directory that `transform` prints. The transform keeps the original JSON and writes a cleaned copy. For manual edits, change the JSON in the copy. Keep each record’s `o:id`.
+
+**Warning:** The commands with `--apply` change data in a live Omeka instance. The project's Omeka instance is not maintained. To reuse them, you need your own instance and credentials.
 
 Review the update preview. Pause other Omeka writers during a maintenance window. Run the update again with `--apply --exclusive-write`. The command skips recent edits and saves private copies before it changes records.
 
